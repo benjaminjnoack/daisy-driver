@@ -190,9 +190,12 @@ history. This repository restarted it on flowerbox as a submodule.
   (1 kHz 150 mV, wet only, EQ flat, matching on, trim off; drive 0-1 in
   21 steps over J7): 1.09% THD at drive 0.30, 12.5% at 0.50, 31.2% at
   0.65, 39.9% at full drive, within 0.3 points of 20:02 at every step.
-  Gain +0.20 to -0.52 dB, 0.08-0.09 dB above 20:02 at every step; the
-  flowerbox passthrough moved by the same amount the same morning, so
-  this is most likely the setup, not the firmware. Not investigated.
+  Gain +0.20 to -0.52 dB, 0.08-0.09 dB above 20:02 at every step, the
+  same shift as the flowerbox passthrough that morning: the probes now
+  go to the wires of cut guitar-cable ends in J2/J3 instead of being
+  clipped to the jacks (changed late on 2026-12-14, after the 20:41
+  captures; user). Gain is comparable only within one setup
+  (flowerbox docs/bench.md "Standard setup").
   [`bench/2026-12-15-0748-j3-param-drive-150mv.csv`](bench/2026-12-15-0748-j3-param-drive-150mv.csv)
   ([plot](bench/2026-12-15-0748-j3-param-drive-150mv.png)),
   [manifest](bench/MANIFEST.md).
