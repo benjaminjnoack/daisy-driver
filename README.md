@@ -134,4 +134,27 @@ history. This repository restarted it on flowerbox as a submodule.
 - 2026-12-14: restarted on flowerbox 00fc206 as its submodule. The DSP in
   `effect.cpp` is unchanged; SW1's mid frequency and the `match` test
   switch became flowerbox settings, LED2 moved into `UpdateUi`. Builds;
-  FLASH 107236 B (82%). Not yet on hardware.
+  FLASH 107236 B (82%).
+- 2026-12-14 20:00: 1eb5907 (FLASH 107228 B) flashed over ROM DFU (usual
+  `Error 74`), RESET (user). Over J7, SW2 already on remote: `id` reports
+  `daisy-driver 1eb5907`; the `state` line has the same form as on 4c22883
+  (`midf=`, `match=` before the knobs, `midf=` in the physical part);
+  `help` lists `set midf 750|1160|1800` and `set match off|on`; `set midf`,
+  `set match`, `set fx` and the knobs work, and a bad `midf` or `match`
+  value or an unknown name gets `err`.
+- 2026-12-14 20:02, drive sweep repeated with the 07:55 settings (1 kHz
+  150 mV, wet only, EQ flat, matching on): 1% THD at drive 0.30, 10% at
+  about 0.48, 30% at about 0.64, 40.1% at full drive; gain -0.60 to
+  +0.12 dB. The same as 07:55 and as Pedal-Overdrive.
+  [`bench/2026-12-14-2002-j3-param-drive-150mv.csv`](bench/2026-12-14-2002-j3-param-drive-150mv.csv)
+  ([plot](bench/2026-12-14-2002-j3-param-drive-150mv.png)).
+- 2026-12-14 20:02-20:03, the settings reach the DSP: mid +12 dB, drive 0,
+  1 kHz 150 mV, `match off`: gain +7.07 dB at `midf 750`, +9.96 dB at
+  1160, +3.33 dB at 1800, against +7.03 / +9.89 / +3.27 dB from the RBJ
+  peaking filter at Q 1.4 plus the +0.11 dB bypass gain. With `match on`
+  at 1160 the gain is +0.11 dB: Balance restores the dry level.
+  [`…midf750…`](bench/2026-12-14-2002-j3-mid-max-midf750-1khz-150mv.csv),
+  [`…midf1160…`](bench/2026-12-14-2002-j3-mid-max-midf1160-1khz-150mv.csv),
+  [`…midf1800…`](bench/2026-12-14-2003-j3-mid-max-midf1800-1khz-150mv.csv),
+  [`…midf1160-match-on…`](bench/2026-12-14-2003-j3-mid-max-midf1160-match-on-1khz-150mv.csv),
+  [manifest](bench/MANIFEST.md).
