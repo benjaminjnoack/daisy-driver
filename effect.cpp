@@ -46,16 +46,22 @@ enum Knob
 //   match: level matching, a remote-only test switch: "set match off"
 //          bypasses Balance so a frequency response measures the filters
 //          alone. On after reset and whenever SW2 goes back to local.
+//   trim:  SW4, whether VR1 (level trim) is used. Off after reset: the
+//          trim is 0 dB and VR1 does nothing. Each press of SW4 toggles
+//          it; when on, VR1 sets the trim from where it stands, so set
+//          VR1 near noon (0 dB) before pressing.
 enum SettingIndex
 {
     SET_MIDF,
     SET_MATCH,
+    SET_TRIM,
 };
 const char* const kMidfNames[] = {"750", "1160", "1800", nullptr};
 const char* const kOnOff[]     = {"off", "on", nullptr};
 const Setting     kSettings[]  = {
     {"midf", Source::kSw1, kMidfNames, 1},
     {"match", Source::kRemote, kOnOff, 1},
+    {"trim", Source::kSw4, kOnOff, 0},
     {},
 };
 
@@ -142,9 +148,15 @@ void SetParams(const Params& p)
 {
     const float* k = p.knob;
 
-    // VR1: knob 0..1 -> -12..+12 dB -> linear gain
-    const float trim_db = (k[KNOB_LEVEL] - 0.5f) * 24.0f;
-    trim                = powf(10.0f, trim_db / 20.0f);
+    // VR1: knob 0..1 -> -12..+12 dB -> linear gain, only while SW4 has
+    // turned the trim on; otherwise 0 dB whatever VR1 reads.
+    if(p.setting[SET_TRIM] == 1)
+    {
+        const float trim_db = (k[KNOB_LEVEL] - 0.5f) * 24.0f;
+        trim                = powf(10.0f, trim_db / 20.0f);
+    }
+    else
+        trim = 1.0f;
 
     // VR2: mix, linear crossfade. Linear suits two signals at the same level
     // that are largely in phase (the driven signal comes from the dry one).

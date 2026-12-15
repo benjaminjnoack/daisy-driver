@@ -22,7 +22,8 @@ docs and bench tools; this repository holds only the effect
 
 | Control | Function |
 |---------|----------|
-| Knob 1 (VR1) | Level trim while the effect is on: -12 dB to +12 dB, centre = same loudness as the dry guitar |
+| Knob 1 (VR1) | Level trim while the effect is on: -12 dB to +12 dB, centre = same loudness as the dry guitar. Only while the trim is on (SW4); otherwise the trim is 0 dB |
+| Button SW4 | Trim on/off: off after reset (0 dB, VR1 ignored); each press toggles. Set VR1 near noon before turning it on, as it takes effect from where it stands |
 | Knob 2 (VR2) | Mix: fully down = dry, fully clockwise = full drive |
 | Knob 3 (VR3) | Drive: gain into the clipper, 0 dB to +60 dB, linear in dB |
 | Knob 4 (VR4) | Tight: high-pass before the overdrive, 20 Hz (full bass) to 800 Hz (tight) |
@@ -57,6 +58,7 @@ setting).
 | `set fx on\|off` | Effect on / bypass (SW3's job in local mode) |
 | `set midf 750\|1160\|1800` | Mid frequency (SW1's job in local mode) |
 | `set match on\|off` | Level matching on or off; a test switch for measuring the filters alone |
+| `set trim on\|off` | Trim on (VR1 / `level` applies) or off (0 dB) (SW4's job in local mode) |
 | `stream <0..100>` | `state` lines at that rate (Hz); 0 stops |
 | `help` | The command list |
 
@@ -100,7 +102,7 @@ Measured on Pedal-Overdrive with this same DSP:
 
 | Path | What |
 |------|------|
-| `effect.cpp` | The overdrive: knob names, the `midf` and `match` settings, `Init`, `SetParams`, `Process`, LED2 in `UpdateUi` |
+| `effect.cpp` | The overdrive: knob names, the `midf`, `match` and `trim` settings, `Init`, `SetParams`, `Process`, LED2 in `UpdateUi` |
 | `Makefile` | `TARGET`, the LGPL flag; includes `flowerbox/pedal.mk` |
 | `flowerbox/` | flowerbox, pinned: core firmware, docs, bench tools, libDaisy and DaisySP |
 | `notes/` | Design measurements and the EQ model scripts |
