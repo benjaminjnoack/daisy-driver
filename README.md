@@ -163,3 +163,7 @@ history. This repository restarted it on flowerbox as a submodule.
   what looked like SW3 no longer driving it.) A `get` at t=209 s, back in
   remote, read `phys midf=750` where every earlier one read 1800, so SW1
   had been moved; which lever direction that was is not recorded.
+- 2026-12-14, user: in local mode LED2 follows SW1 through its three
+  positions. The colour at each position and SW1's lever directions were
+  not recorded; the mapping (blue 750 Hz, green 1160 Hz, red 1800 Hz) is
+  the same code as on 4c22883.
