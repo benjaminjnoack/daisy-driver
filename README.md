@@ -158,3 +158,8 @@ history. This repository restarted it on flowerbox as a submodule.
   [`…midf1800…`](bench/2026-12-14-2003-j3-mid-max-midf1800-1khz-150mv.csv),
   [`…midf1160-match-on…`](bench/2026-12-14-2003-j3-mid-max-midf1160-match-on-1khz-150mv.csv),
   [manifest](bench/MANIFEST.md).
+- 2026-12-14, user, after the 20:03 captures: with SW2 on local, LED1
+  follows SW3. (In remote mode it follows `set fx`, as designed; that is
+  what looked like SW3 no longer driving it.) A `get` at t=209 s, back in
+  remote, read `phys midf=750` where every earlier one read 1800, so SW1
+  had been moved; which lever direction that was is not recorded.
