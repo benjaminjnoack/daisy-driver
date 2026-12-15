@@ -1,3 +1,5 @@
+<p align="center"><img src="images/daisy-driver.svg" alt="A smiling daisy driving a little red car down a country road" width="100%"></p>
+
 # Daisy Driver
 
 A mono guitar overdrive for the Daisy Seed3 in the Seed3 Pedal dev kit.
