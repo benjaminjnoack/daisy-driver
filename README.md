@@ -169,3 +169,18 @@ history. This repository restarted it on flowerbox as a submodule.
   positions. The colour at each position and SW1's lever directions were
   not recorded; the mapping (blue 750 Hz, green 1160 Hz, red 1800 Hz) is
   the same code as on 4c22883.
+- 2026-12-14 20:39-20:41: cad2e41 (FLASH 107284 B) flashed, RESET, SW2
+  on remote (user). SW4 now gates VR1: a `trim` setting, off after
+  reset (0 dB, VR1 ignored), toggled by each SW4 press. Over J7: `id`
+  reports `daisy-driver cad2e41`, `get` reads `trim=off` after reset in
+  both the values in effect and the physical part, `help` lists
+  `set trim off|on`, and `set trim` works. Level stepped 0, 0.25, 0.5,
+  0.75, 1 (1 kHz 150 mV, wet only, drive 0, EQ flat, matching on): with
+  `trim off` the gain stays at +0.11 to +0.12 dB at every step; with
+  `trim on` it is -11.91, -5.89, +0.11, +6.11, +12.11 dB, i.e.
+  -12/-6/0/+6/+12 dB plus the usual +0.11 dB.
+  [`…trim-off…`](bench/2026-12-14-2040-j3-param-level-trim-off-150mv.csv),
+  [`…trim-on…`](bench/2026-12-14-2041-j3-param-level-trim-on-150mv.csv),
+  [manifest](bench/MANIFEST.md). A first run at 20:39 read no signal
+  until the wiring was fixed (user); kept in the manifest. Pressing SW4
+  by hand is not yet checked.
