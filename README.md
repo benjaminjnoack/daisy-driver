@@ -201,3 +201,22 @@ history. This repository restarted it on flowerbox as a submodule.
   [`bench/2026-12-15-0748-j3-param-drive-150mv.csv`](bench/2026-12-15-0748-j3-param-drive-150mv.csv)
   ([plot](bench/2026-12-15-0748-j3-param-drive-150mv.png)),
   [manifest](bench/MANIFEST.md).
+- 2026-12-15 16:53: 17d68f3 (flowerbox 0ffe7cd: the `cpu` command)
+  flashed over ROM DFU after BOOT+RESET (user; usual `Error 74`), J7 back
+  after RESET (user), board in remote mode. `id` reports
+  `daisy-driver cfea9ac-dirty`: `update.sh` built the binary before it
+  committed the move, so the code is 17d68f3's but the id is the parent's
+  (fixed in flowerbox a466565). **CPU load**, `cpu` after `cpu reset` and
+  2 s, wet only, EQ flat, matching on, trim off: drive 1, fx on: mean
+  15,893 cycles per block (3.31%), max 16,831, the effect's share 14,353;
+  drive 0: 15,713 (3.28%); fx off at drive 1: 15,864 (3.31%), the same as
+  on, since the effect runs in bypass too. `period` 479,820-479,934. So
+  the overdrive uses about 3.3% of the block, the effect itself about
+  3.0%. Drive sweep with the 07:48 settings (1 kHz 150 mV, drive 0-1 in
+  21 steps over J7): THD 1.09% at drive 0.30, 12.46% at 0.50, 31.22% at
+  0.65, 39.92% at full drive; gain +0.21 to -0.50 dB. The same as 07:48
+  within 0.07 points of THD and 0.02 dB at every step. The manifest row carries the
+  `cpu` line.
+  [`bench/2026-12-15-1654-j3-param-drive-150mv-cpu.csv`](bench/2026-12-15-1654-j3-param-drive-150mv-cpu.csv)
+  ([plot](bench/2026-12-15-1654-j3-param-drive-150mv-cpu.png)),
+  [manifest](bench/MANIFEST.md).
