@@ -42,7 +42,9 @@ enum Knob
 // Settings (flowerbox/core/effect.h), in Params::setting order:
 //   midf:  SW1, mid frequency. Index 0 at libDaisy's POS_LEFT (D7 low),
 //          1 centre, 2 POS_RIGHT (D8 low), which libDaisy's template prints
-//          as "L" / "C" / "R" (src/pedal_devkit.cpp:66-68).
+//          as "L" / "C" / "R" (src/pedal_devkit.cpp:66-68). POS_LEFT is
+//          the lever towards the USB-C ports (flowerbox/docs/pedal-kit.md
+//          "Controls in firmware").
 //   match: level matching, a remote-only test switch: "set match off"
 //          bypasses Balance so a frequency response measures the filters
 //          alone. On after reset and whenever SW2 goes back to local.

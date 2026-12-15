@@ -30,7 +30,7 @@ docs and bench tools; this repository holds only the effect
 | Knob 3 (VR3) | Drive: gain into the clipper, 0 dB to +60 dB, linear in dB |
 | Knob 4 (VR4) | Tight: high-pass before the overdrive, 20 Hz (full bass) to 800 Hz (tight) |
 | Knob 5 (VR5) | Mid boost/cut: -12 dB to +12 dB, flat at the centre; Q 1.4 (about one octave wide) |
-| Toggle SW1 (3-position) | Mid frequency: 750 Hz / 1.16 kHz (centre) / 1.8 kHz |
+| Toggle SW1 (3-position) | Mid frequency: 750 Hz (lever towards the USB-C ports) / 1.16 kHz (centre) / 1.8 kHz (away from them) |
 | Knob 6 (VR6) | Tone: low-pass after the overdrive, 800 Hz (dark) to 12 kHz (bright) |
 | Toggle SW3 | Effect on (lever away from the USB-C ports) / bypass |
 | Toggle SW2 | Local (lever away from the USB-C ports) / remote (towards them) |
