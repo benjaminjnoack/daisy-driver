@@ -19,3 +19,19 @@ anything not recorded at the time as such.
 (scope.py)" below. Add a hand-written section (date, common setup, then a
 table) for screenshots and other instrument files.
 
+The 2026-12-14 06:56 and 07:55 captures were taken in the first
+daisy-driver repository (a clone of flowerbox 35d3b96); the commits their
+rows name (4c22883) are not in this history.
+
+## Script captures (scope.py)
+
+Rows appended by the script. "Setup" refers to the standard setup in
+docs/bench.md unless it says otherwise; the
+firmware column is the repo HEAD at capture time, not a check of what
+was flashed, unless it says "reported over J7". Add knob positions
+and readings to "Note".
+
+| File | Firmware | Mode / signal | Capture | Results | Setup | Note |
+|------|----------|---------------|---------|---------|-------|------|
+| `2026-12-14-0656-j3-param-drive-150mv.csv`<br>`2026-12-14-0656-j3-param-drive-150mv.png` | flashed: daisy-driver 4c22883 built Dec 14 2026 06:54:06 (reported over J7) | param; drive 0..1 in 21 steps; W1 sine 1001.0 Hz 150 mV pk | 8192 samples at 100000 Hz per step, 0.5 s settle, range 5 V, DC, avg filter | THD 48.51% to 114.63% | standard (docs/bench.md) | First Daisy Driver drive sweep, same settings as Pedal-Overdrive 19bcd91's 150 mV run (notes/drive-curve.md): wet only, EQ flat, level matching on. Seed3 USB-C unplugged and RESET pressed after flashing (user, 2026-12-14 06:5x); J7 connected. Pedal state t=51863 mode=remote fx=on midf=750 match=on level=0.500 mix=1.000 drive=1.000 tight=0.000 mid=0.500 tone=1.000 \| phys fx=off midf=750 knobs=0.504,0.758,0.583,0.171,0.824,0.915 **No signal at J3 at any step** (0.3 mV rms, fundamental 0.1 mV, DC -5.8 mV; Pedal-Overdrive's J3 sat at +35 to +57 mV DC). Unsaved checks right after (06:57): the same with fx=off, so bypass is silent too, and CH2 with --ch2-ref also read about 0.3 mV. So W1 is not reaching the scope through the kit. Cause (user, 2026-12-14, before the 07:55 rerun): the probes were on backwards. Not a measurement of the drive; see the 07:55 row. |
+| `2026-12-14-0755-j3-param-drive-150mv.csv`<br>`2026-12-14-0755-j3-param-drive-150mv.png` | flashed: daisy-driver 4c22883 built Dec 14 2026 06:54:06 (reported over J7) | param; drive 0..1 in 21 steps; W1 sine 1001.0 Hz 150 mV pk | 8192 samples at 100000 Hz per step, 0.5 s settle, range 5 V, DC, avg filter | THD 0.07% to 40.09% | standard (docs/bench.md) | Rerun of the 06:56 sweep after the user found the probes had been on backwards and checked the setup in WaveForms (user, 2026-12-14). Same settings as Pedal-Overdrive 19bcd91's 150 mV run (notes/drive-curve.md): wet only, EQ flat, level matching on. Seed3 USB-C unplugged; J7 connected. Pedal state t=76254 mode=remote fx=on midf=750 match=on level=0.500 mix=1.000 drive=1.000 tight=0.000 mid=0.500 tone=1.000 \| phys fx=off midf=750 knobs=0.504,0.758,0.583,0.171,0.824,0.915 |
