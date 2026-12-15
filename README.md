@@ -184,3 +184,15 @@ history. This repository restarted it on flowerbox as a submodule.
   [manifest](bench/MANIFEST.md). A first run at 20:39 read no signal
   until the wiring was fixed (user); kept in the manifest. Pressing SW4
   by hand is not yet checked.
+- 2026-12-15 07:48: 851b1db (flowerbox cc0bf75, control reading moved
+  into `ReadControls()`) flashed, board in remote mode (user). `id`
+  reports `daisy-driver 851b1db`. Drive sweep with the 20:02 settings
+  (1 kHz 150 mV, wet only, EQ flat, matching on, trim off; drive 0-1 in
+  21 steps over J7): 1.09% THD at drive 0.30, 12.5% at 0.50, 31.2% at
+  0.65, 39.9% at full drive, within 0.3 points of 20:02 at every step.
+  Gain +0.20 to -0.52 dB, 0.08-0.09 dB above 20:02 at every step; the
+  flowerbox passthrough moved by the same amount the same morning, so
+  this is most likely the setup, not the firmware. Not investigated.
+  [`bench/2026-12-15-0748-j3-param-drive-150mv.csv`](bench/2026-12-15-0748-j3-param-drive-150mv.csv)
+  ([plot](bench/2026-12-15-0748-j3-param-drive-150mv.png)),
+  [manifest](bench/MANIFEST.md).
