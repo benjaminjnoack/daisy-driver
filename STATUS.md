@@ -129,3 +129,20 @@ history. This repository restarted it on flowerbox as a submodule.
   [`bench/2026-12-25-1347-j3-param-drive-150mv-boot-sram.csv`](bench/2026-12-25-1347-j3-param-drive-150mv-boot-sram.csv)
   ([plot](bench/2026-12-25-1347-j3-param-drive-150mv-boot-sram.png)),
   [manifest](bench/MANIFEST.md).
+- 2026-12-25, between 13:48 and 13:58, by hand (user): with the SRAM build
+  above (66ccacb), the hand controls work and a cold start works. This is
+  the first check of SW4 by hand. Not played with a guitar in this build.
+- 2026-12-25 13:58-14:00: 87b9ab6 (same code as 66ccacb) built for
+  internal flash, the default (108032 bytes, 82%), and flashed over ROM DFU
+  (user entered DFU; usual `Error 74`), J7 back after RESET (user). This
+  replaced the Daisy Bootloader. `id` reports `daisy-driver 87b9ab6 ...
+  app=flash`, and `bootloader` is refused with `err`, as intended. Quick
+  drive check with the 13:47 settings: THD 0.07% at drive 0, 12.46% at
+  0.50, 39.96% at full drive; gain +0.20, +0.13, -0.51 dB: the same as from
+  SRAM. **CPU** at drive 1: mean 15,509 cycles per block (3.23%), max
+  16,850. So the two builds cost the same on average; the difference from
+  2026-12-15 is not due to SRAM. Hand controls not repeated on this build.
+  Left on the board.
+  [`bench/2026-12-25-1359-j3-param-drive-150mv-internal-flash.csv`](bench/2026-12-25-1359-j3-param-drive-150mv-internal-flash.csv)
+  ([plot](bench/2026-12-25-1359-j3-param-drive-150mv-internal-flash.png)),
+  [manifest](bench/MANIFEST.md).
