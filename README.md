@@ -81,26 +81,20 @@ bench method: [flowerbox/docs/bench.md](flowerbox/docs/bench.md).
 git clone --recurse-submodules <this repository>   # or, in a clone:
 flowerbox/tools/setup.sh   # once: submodules, libDaisy + DaisySP, bench venv
 make
-make program-dfu           # after BOOT + RESET, on the Seed3's own USB-C
+make program-dfu           # over J7, in the Daisy Bootloader (below)
 ```
 
-The closing `Error 74` is normal. Afterwards press RESET to bring J7 back,
-and unplug the Seed3's USB-C. Full steps:
+The pedal runs from SRAM under the Daisy Bootloader. To enter it, run
+`.venv/bin/python flowerbox/tools/bench/pedal_remote.py bootloader` (then
+wait 2 s), or press and release RESET and tap BOOT while the Seed3's USER LED
+pulses. The bootloader adds about 2 s before the pedal starts.
+
+To run from internal flash instead, which **replaces the Daisy Bootloader**,
+use `make APP_TYPE=BOOT_NONE` and `make APP_TYPE=BOOT_NONE program-dfu` after
+BOOT + RESET on the Seed3's own USB-C. The sound and the CPU load are the
+same either way. Full steps:
 [flowerbox/docs/flashing.md](flowerbox/docs/flashing.md). To move to a
 newer flowerbox: `flowerbox/tools/update.sh`.
-
-That build runs from internal flash and **replaces the Daisy Bootloader** if
-the board has one. To keep the bootloader, build for it and flash over J7
-while it is waiting (RESET, then tap BOOT while the Seed3's LED pulses):
-
-```sh
-make APP_TYPE=BOOT_SRAM
-make APP_TYPE=BOOT_SRAM program-dfu
-```
-
-The sound and the CPU load are the same either way. The bootloader adds
-about 2 s before the pedal starts. Details:
-[flowerbox/docs/flashing.md](flowerbox/docs/flashing.md#the-daisy-bootloader).
 
 ## Design notes
 
