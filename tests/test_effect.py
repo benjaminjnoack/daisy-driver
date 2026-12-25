@@ -4,7 +4,7 @@ after the tests every pedal shares: flowerbox/docs/testing.md.
 1 kHz, 150 mV peak unless a test says otherwise. Gains are relative to
 bypass, measured in the same test, so they don't depend on the leads.
 
-Limits: around ten runs on 2026-12-25, in which THD moved by at most 0.2
+Limits: around ten runs on 2026-12-25, in which THD moved by at most 0.3
 points and gain by 0.01 dB. They agree with the sweeps in STATUS.md."""
 
 import sys
@@ -70,7 +70,7 @@ def test_trim(pedal, bench, check, bypass_db, level):
     check("trim_on_db", bench.tone()["gain_db"] - bypass_db, want - 0.1, want + 0.1)
 
 
-# Tolerance 0.3 dB: ten runs on 2026-12-25 stayed within 0.15 dB. Points more
+# Tolerance 0.3 dB: the runs on 2026-12-25 stayed within 0.15 dB. Points more
 # than 20 dB down are left out: each tone is about 5.7 mV at J2, so noise
 # moves them by up to 0.7 dB from run to run.
 @pytest.mark.parametrize("control,value,midf", [

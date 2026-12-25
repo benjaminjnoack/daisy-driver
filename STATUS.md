@@ -153,3 +153,19 @@ history. This repository restarted it on flowerbox as a submodule.
   [`bench/2026-12-25-1412-j3-param-drive-150mv-default-sram.csv`](bench/2026-12-25-1412-j3-param-drive-150mv-default-sram.csv)
   ([plot](bench/2026-12-25-1412-j3-param-drive-150mv-default-sram.png)),
   [manifest](bench/MANIFEST.md).
+- 2026-12-25 15:00-15:14: **bench tests added: `make test`** (`tests/`,
+  flowerbox 137f320). The effect is unchanged since f153c18. Standard setup,
+  J7 connected, all set over J7, no buttons. b3d7c0e: 42 passed in 49 s after
+  a 3.8 s flash. 1 kHz 150 mV: THD 0.08% at drive 0, 1.09% at 0.30, 12.47% at
+  0.50, 31.22% at 0.65, 39.96% at full drive, with the gain 0 to -0.70 dB
+  from bypass: the same as the sweeps at 13:47 and 14:12. Trim -12.02 and
+  +11.99 dB at the ends of `level`, nothing with the trim off. Tight, tone
+  and mid within 0.08 dB of `notes/eq_model.py`, down to -20 dB. New: with no
+  input, full drive raises J3's noise by only 9% over bypass (0.21 mV rms,
+  20 Hz-20 kHz). Load 3.24%.
+  **The tests can fail:** builds with 54 dB of drive instead of 60, with
+  level matching never applied, and with a mid Q of 1.2 each failed the tests
+  meant to catch them (not committed). Not checked: the controls by hand, the
+  LEDs, a cold start, and playing a guitar. Left on the board: b3d7c0e.
+  [`bench/2026-12-25-1513-test-results.csv`](bench/2026-12-25-1513-test-results.csv),
+  [manifest](bench/MANIFEST.md).
