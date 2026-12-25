@@ -112,3 +112,20 @@ history. This repository restarted it on flowerbox as a submodule.
   [`bench/2026-12-15-1654-j3-param-drive-150mv-cpu.csv`](bench/2026-12-15-1654-j3-param-drive-150mv-cpu.csv)
   ([plot](bench/2026-12-15-1654-j3-param-drive-150mv-cpu.png)),
   [manifest](bench/MANIFEST.md).
+- 2026-12-25 13:45-13:48: **runs from SRAM under the Daisy Bootloader**
+  (v6.4 extdfu-2000ms). 66ccacb (flowerbox 2cbeaa3) built with
+  `APP_TYPE=BOOT_SRAM` (108048 bytes, 22% of 480 KB; 66.5 KB of 128 KB DTCM),
+  flashed over J7 with the `bootloader` command, no buttons. `id` reports
+  `daisy-driver 66ccacb ... app=sram`; `set midf`, `trim`, `match` and a bad
+  value behave as before. Drive sweep with the 2026-12-15 16:54 settings
+  (1 kHz 150 mV, wet only, EQ flat, matching on, trim off; 21 steps over
+  J7): THD 1.10% at drive 0.30, 12.46% at 0.50, 31.21% at 0.65, 40.05% at
+  full drive, gain +0.20 to -0.50 dB, within 0.22 points of THD and 0.01 dB
+  of that internal-flash run at every step. **CPU** at drive 1, fx on: mean
+  15,567 cycles per block (3.24%), max 16,105, against 15,893 and 16,831
+  from internal flash. Not checked: the knobs, SW1, SW3 and SW4 by hand, a
+  power cycle, playing a guitar through it, and 66ccacb's internal-flash
+  build (built, 82%, not flashed).
+  [`bench/2026-12-25-1347-j3-param-drive-150mv-boot-sram.csv`](bench/2026-12-25-1347-j3-param-drive-150mv-boot-sram.csv)
+  ([plot](bench/2026-12-25-1347-j3-param-drive-150mv-boot-sram.png)),
+  [manifest](bench/MANIFEST.md).

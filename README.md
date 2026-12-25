@@ -89,6 +89,19 @@ and unplug the Seed3's USB-C. Full steps:
 [flowerbox/docs/flashing.md](flowerbox/docs/flashing.md). To move to a
 newer flowerbox: `flowerbox/tools/update.sh`.
 
+That build runs from internal flash and **replaces the Daisy Bootloader** if
+the board has one. To keep the bootloader, build for it and flash over J7
+while it is waiting (RESET, then tap BOOT while the Seed3's LED pulses):
+
+```sh
+make APP_TYPE=BOOT_SRAM
+make APP_TYPE=BOOT_SRAM program-dfu
+```
+
+The sound and the CPU load are the same either way. The bootloader adds
+about 2 s before the pedal starts. Details:
+[flowerbox/docs/flashing.md](flowerbox/docs/flashing.md#the-daisy-bootloader).
+
 ## Design notes
 
 Measured on Pedal-Overdrive with this same DSP:
