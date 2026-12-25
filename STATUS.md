@@ -146,3 +146,10 @@ history. This repository restarted it on flowerbox as a submodule.
   [`bench/2026-12-25-1359-j3-param-drive-150mv-internal-flash.csv`](bench/2026-12-25-1359-j3-param-drive-150mv-internal-flash.csv)
   ([plot](bench/2026-12-25-1359-j3-param-drive-150mv-internal-flash.png)),
   [manifest](bench/MANIFEST.md).
+- 2026-12-25 14:12: f153c18 (flowerbox c6e3f5d: SRAM is now the default
+  build) flashed over J7 without buttons. `id` reports `app=sram`. Quick
+  drive check with the 13:47 settings: THD 0.07% at drive 0, 12.46% at 0.50,
+  40.06% at full drive; gain +0.20, +0.13, -0.51 dB; unchanged.
+  [`bench/2026-12-25-1412-j3-param-drive-150mv-default-sram.csv`](bench/2026-12-25-1412-j3-param-drive-150mv-default-sram.csv)
+  ([plot](bench/2026-12-25-1412-j3-param-drive-150mv-default-sram.png)),
+  [manifest](bench/MANIFEST.md).
