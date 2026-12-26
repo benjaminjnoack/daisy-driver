@@ -180,3 +180,8 @@ history. This repository restarted it on flowerbox as a submodule.
   ([notes/eq-profile.md](notes/eq-profile.md)). Captures:
   `bench/2026-12-25-1935-*` to `bench/2026-12-25-1937-*`,
   [manifest](bench/MANIFEST.md).
+- 2026-12-25 19:40, **moved to flowerbox 77d63be** and rewrote the design
+  notes from the sweeps above; only comments changed in the code. 0d0246a
+  flashed over J7, `make test`: 42 passed in 49 s. Not checked: the
+  controls by hand, the LEDs, a cold start, and playing a guitar. Left on
+  the board: 0d0246a.
