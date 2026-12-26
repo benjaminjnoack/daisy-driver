@@ -335,3 +335,22 @@ history. This repository restarted it on flowerbox as a submodule.
   Both suspects grow with drive. Mid boost changes neither by more than 0.1
   dB (matching) or 1 dB (aliasing), so nothing here explains why it makes
   the warble worse. The analysis script was not kept. Not yet compared by ear.
+- 2026-12-26, user, after hearing the take 2 renders on the computer: not
+  much difference between them, except `5-no-matching`, which has "a nasty
+  buzzing in the background". The user wants to go back to the amp.
+- 2026-12-26 13:01, **441c4d4 flashed** (`effect.cpp` as in 0fbf84d) and
+  checked for an amp, no amp connected:
+  - **Restarting is the danger.** Recorded through `make flash`, J3 gave
+    bursts of at least 2.78 V, full scale
+    (`bench/2026-12-26-1301-j3-flash-restart-bursts.png`,
+    [manifest](bench/MANIFEST.md)). The amp must be off for any restart,
+    flash or power change. Power on and off were not measured.
+  - No signal, matching on, drive 1, mid +12 dB, trim off and +12 dB, tight
+    at both ends: 1.0-1.4 mV peak, as in bypass (1.0). Every setting switched
+    over J7 at drive 1, trim +12 dB: at most 34.5 mV.
+  - Simulated only: `effect.cpp`, matching on, trim off, nine guitar takes
+    at 216 settings: loudest 50 ms at most 1.1 dB above the dry guitar,
+    peaks at most 5.3 dB above (0.89 V). Trim adds up to 12 dB. Scripts not
+    kept.
+  - **Not yet measured: the output while playing** with the effect on. W1 is
+    not on J2, so the bench tests were not run on this build.
