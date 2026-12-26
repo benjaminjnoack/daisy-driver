@@ -355,7 +355,10 @@ history. This repository restarted it on flowerbox as a submodule.
   - **Not yet measured: the output while playing** with the effect on. W1 is
     not on J2, so the bench tests were not run on this build.
 - 2026-12-26 13:15, 441c4d4, no amp: **no louder than bypass while playing.**
-  Guitar on the humbucker, volume 10, at the user's knob settings but with
+  Guitar on the humbucker, volume 10, strummed as hard as the user could:
+  about as loud as this guitar gets (user), so close to a worst case for
+  the input. It is not a comparison of pickups: the earlier neck single
+  coil takes were not played that hard. At the user's knob settings but with
   the mid at 1800 Hz (LED2 cue): 184 mV rms with the effect on, 180 in
   bypass straight after; loudest 50 ms 321 and 331 mV; peak 0.69 and
   1.28 V. Guitar connected, not played, effect on: 3.0 mV peak
