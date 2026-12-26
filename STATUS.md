@@ -276,3 +276,22 @@ history. This repository restarted it on flowerbox as a submodule.
   [bypass](bench/2026-12-26-0933-j3-guitar-idle-bypass.wav),
   [matching off, full drive](bench/2026-12-26-0933-j3-guitar-idle-match-off-drive-max.wav),
   [manifest](bench/MANIFEST.md).
+- 2026-12-26 09:37-09:38, **four 10 s takes of the dry guitar** (bypass,
+  0fbf84d, bench, no amp), then rendered on the computer through
+  `effect.cpp` as it is and with two possible warble fixes
+  ([`notes/render.py`](notes/render.py); drive 0.99, mid 0.85, tight 0.51,
+  tone 0.49). The user says the guitar was at volume 10 on the neck single
+  coil at 09:33. Calculated, not measured on the pedal:
+  - Aliasing on real playing is weaker than single tones suggested: the part
+    8x oversampling removes is typically 60-63 dB below the sound in 100 ms
+    stretches, and 33-40 dB below in the worst one of each take. (The
+    figure's floor at drive 0.3 is -112 dB.)
+  - The level's movement faster than about 2 Hz is 2.8-4.8 dB, picking
+    included. Slowing the matching from 10 Hz to 1 Hz takes 0.2-0.6 dB off;
+    oversampling takes off nothing.
+  Not yet compared by ear.
+  [chords](bench/2026-12-26-0937-j3-guitar-open-chords.wav),
+  [two strings](bench/2026-12-26-0937-j3-guitar-two-strings-beating.wav),
+  [bends](bench/2026-12-26-0937-j3-guitar-high-bends.wav),
+  [warble](bench/2026-12-26-0938-j3-guitar-warble-licks.wav),
+  [manifest](bench/MANIFEST.md).
