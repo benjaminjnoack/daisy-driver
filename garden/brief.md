@@ -1,1 +1,1 @@
-Mono guitar overdrive for the Daisy Seed3 Pedal dev kit: 0 to 60 dB of drive with automatic level matching, plus tight, mid and tone controls.
+Mono guitar overdrive for the Daisy Seed3 Pedal dev kit: 0 to 60 dB of drive with level and dry/wet mix knobs, plus tight, mid and tone controls.

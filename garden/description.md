@@ -1,22 +1,23 @@
 # Daisy Driver
 
-Daisy Driver is a mono guitar overdrive for the Daisy Seed3 in the Seed3 Pedal dev kit. It has 0 to 60 dB of drive, three tone-shaping controls and automatic **level matching**.
+Daisy Driver is a mono guitar overdrive for the Daisy Seed3 in the Seed3 Pedal dev kit. It has 0 to 60 dB of drive, three tone-shaping controls, a dry/wet mix and a **level** knob.
 
-Level matching keeps the overdriven signal as loud as the dry guitar. The drive knob changes the tone rather than the volume, and switching the effect on and off stays level.
+Drive and level work together, as on an analog overdrive: dial in the distortion with one, then set the volume with the other. Drive, mid boost and how hard you play all affect the loudness.
 
 ## How it works
 
-The signal path is: tight → overdrive → tone → mid → level matching → mix with dry → level trim.
+The signal path is: tight → overdrive → tone → mid → fixed gain → mix with dry → level → limiter.
 
 - **Overdrive:** a gain stage into DaisySP's `SoftClip`. The gain is linear in dB, so going from clean to saturated takes about a third of the knob's travel whether the input is quiet or loud.
-- **Level matching:** DaisySP's `Balance` scales the overdriven signal to the level of the dry guitar.
-- **Mid:** a peaking filter from Robert Bristow-Johnson's "Audio EQ Cookbook", about one octave wide. It sits before level matching, so boosting the mids brings them forward without raising the overall volume.
+- **Level:** a fixed gain offsets most of the drive's, so the level knob stays useful at any drive setting. An earlier version matched the loudness to the dry guitar automatically, but that lagged sudden changes in playing and felt like hesitation, so a plain knob replaced it.
+- **Limiter:** leaves normal playing alone and holds the loudest settings to about 0.6 V, so the full-scale output of the clipper never reaches the amp.
+- **Mid:** a peaking filter from Robert Bristow-Johnson's "Audio EQ Cookbook", about one octave wide. It sits after the overdrive, so boosting the mids also adds some volume.
 
 ## Controls
 
 | Control | What it does |
 |---------|--------------|
-| Knob 1 | Level trim, -12 to +12 dB, when switched on with SW4 |
+| Knob 1 | Level: silent fully down, about playing level at noon, +12 dB fully up |
 | Knob 2 | Mix, from dry to full overdrive |
 | Knob 3 | Drive, 0 to +60 dB |
 | Knob 4 | Tight: cuts bass before the overdrive, 20 to 800 Hz |
@@ -25,11 +26,10 @@ The signal path is: tight → overdrive → tone → mid → level matching → 
 | SW1 | Mid frequency: 750 Hz (lever towards the USB-C ports), 1.16 kHz (centre), 1.8 kHz (away from them) |
 | SW2 | Local control (lever away from the USB-C ports) or remote control over USB (towards them) |
 | SW3 | Effect on (lever away from the USB-C ports) or bypass |
-| SW4 | Level trim on/off |
 | LED1 | Lit while the effect is on |
 | LED2 | Mid frequency: blue for 750 Hz, green for 1.16 kHz, red for 1.8 kHz |
 
-The trim is off at power-up, so knob 1 does nothing until you press SW4. Set knob 1 near noon before turning the trim on, to avoid a jump in level.
+Turn the level down before turning drive or mid up. **Keep the amp off while powering, restarting or flashing the pedal:** flashing was measured to send short bursts near full scale to the output, and powering it up may do the same.
 
 ## Connections
 
@@ -64,10 +64,10 @@ set mid 0.7
 
 ## Measured on the pedal
 
-- Across the whole drive range, a 1 kHz tone stays within about 0.7 dB of its bypass level, at inputs from 20 mV to 1 V.
-- With a 150 mV, 1 kHz tone, distortion runs from 0.08% at minimum drive to 40% at full drive.
-- With no input, full drive raises the output noise by only 9% over bypass (0.21 mV RMS).
-- CPU load is about 3.2%, which leaves plenty of room to add to it.
+- With the level at noon, a 150 mV, 1 kHz tone stays between 0.4 dB below and 2.1 dB above its bypass level at the five drive settings measured. Quieter playing gets louder with drive.
+- With a 150 mV, 1 kHz tone, distortion runs from 0.07% at minimum drive to 40% at full drive.
+- With no input, the output noise is 0.2 mV RMS in bypass and about 8 mV at full drive with the level at noon.
+- CPU load is about 2.4%, which leaves plenty of room to add to it.
 
 The repository includes the bench tests and design notes behind these numbers, and a dated log of what was tried on hardware.
 
@@ -77,4 +77,4 @@ Daisy Driver is built on [flowerbox](https://github.com/benjaminjnoack/flowerbox
 
 ## License
 
-MIT. The firmware also links `Balance`, `ATone` and `Tone` from DaisySP-LGPL, which are LGPL-2.1. libDaisy and DaisySP keep their own licenses.
+MIT. The firmware also links `ATone` and `Tone` from DaisySP-LGPL, which are LGPL-2.1. libDaisy and DaisySP keep their own licenses.
