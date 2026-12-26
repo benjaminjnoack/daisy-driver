@@ -295,3 +295,20 @@ history. This repository restarted it on flowerbox as a submodule.
   [bends](bench/2026-12-26-0937-j3-guitar-high-bends.wav),
   [warble](bench/2026-12-26-0938-j3-guitar-warble-licks.wav),
   [manifest](bench/MANIFEST.md).
+- 2026-12-26 09:48-09:50, **four takes of one open chord** (user; dry, in
+  bypass, 0fbf84d, guitar at volume 10 on the neck single coil, no amp), to
+  replace the mixed takes of 09:37. The partials fit an open G. Takes 3 and 4
+  have a single clean strum; 1 and 2 have a small second onset.
+  Rendered through `effect.cpp` on the computer (tight 0.51, tone 0.49), the
+  ringing chord's level (0.6-3.1 s after the strum) moves by 0.1 dB rms at
+  2-15 Hz in every version, the same as the dry guitar. In bands: 60-350 Hz
+  goes from 0.1 dB dry to 0.3 dB at drive 0.99 and mid 0.85, with matching on
+  or off; 800-1700 Hz and 2-5 kHz stay at 0.4-0.9 dB, dry 0.4-0.6 dB. Neither
+  oversampling nor slower matching changes that. So on this chord nothing
+  measured so far accounts for a warble. Aliasing removed by oversampling:
+  -65 to -67 dB. The band script was not kept. Not yet compared by ear.
+  Takes [1](bench/2026-12-26-0948-j3-guitar-open-chord-take1.wav),
+  [2](bench/2026-12-26-0949-j3-guitar-open-chord-take2.wav),
+  [3](bench/2026-12-26-0949-j3-guitar-open-chord-take3.wav),
+  [4](bench/2026-12-26-0949-j3-guitar-open-chord-take4.wav),
+  [manifest](bench/MANIFEST.md).
