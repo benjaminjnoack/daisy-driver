@@ -399,3 +399,25 @@ history. This repository restarted it on flowerbox as a submodule.
     chord (25 mV rms), +1.4 dB for the hardest strums (179 mV rms).
   - Hum: the idle guitar's 0.24 mV rms becomes 10.7 mV with the knob at
     noon and drive 1, 1.3 mV at drive 0.7, 0.3 mV at 0.5. Matched: 0.24.
+- 2026-12-26 14:21-14:25, **level knob flashed and measured**, standard
+  setup, no amp. 2e946be: 44 passed, 4 failed
+  ([results](bench/2026-12-26-1421-test-results.csv)), all from my limits:
+  THD of a 38 mV tone (0.35 %; bypass reads 0.39-0.42 % there) and the peak
+  at the limiter. The limiter holds 0.60-0.61 V, but the codec's filter
+  overshoots sharp edges, to 0.84 V for some 20 us
+  ([capture](bench/2026-12-26-1425-j3-vol-knob-limit-overshoot.png)).
+  Limits corrected, 8b625b8 (same DSP) flashed: **48 passed**
+  ([results](bench/2026-12-26-1423-test-results.csv)).
+  Checked for the amp, tight 0.514, tone 0.491, 1 kHz at 150 mV peak, rms
+  (bypass 108.5 mV):
+
+  | Drive, mid | Matched | Knob at 0.3 | Knob at noon | Knob full up |
+  |---|---|---|---|---|
+  | 0.993, 0.847 | 108.4 | 106.8 | 295.6 | 577.1 |
+  | 1, 1 | 108.3 | 148.6 | 391.2 | 573.8 |
+  | 1, 1, no input | 0.2 | 3.7 | 10.6 | 41.4 |
+
+  Switching `vol` and `fx` back and forth gave no burst: 176 mV peak with
+  no input and the knob full up, 215 mV with the tone and the knob at 0.3.
+  Not checked: SW4 by hand, LED2's blinking, local mode, a guitar in this
+  mode, power on and off.
