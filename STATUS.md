@@ -169,3 +169,16 @@ history. This repository restarted it on flowerbox as a submodule.
   LEDs, a cold start, and playing a guitar. Left on the board: b3d7c0e.
   [`bench/2026-12-25-1513-test-results.csv`](bench/2026-12-25-1513-test-results.csv),
   [manifest](bench/MANIFEST.md).
+- 2026-12-25 19:34-19:37: **drive and EQ sweeps for the design notes.**
+  facb221 flashed over J7 without buttons (it replaced verb-garden
+  c8e4f2b). Standard setup, all set over J7, trim off. Bypass before the
+  sweeps: +0.20 dB, THD 0.08%, DC -2.4 mV at J3.
+  Drive 0-1 in 21 steps at seven levels from 20 mV to 1 V, level matching
+  on: 1% to 30% THD takes 0.34-0.37 of the knob at every level, and the
+  gain stays within -0.73 to 0 dB of bypass
+  ([notes/drive-curve.md](notes/drive-curve.md)). Tight, tone and mid with
+  matching off: within 0.48, 0.13 and 0.07 dB of `notes/eq_model.py` over
+  24 Hz-20 kHz; tight's 0.48 dB is 27 dB down
+  ([notes/eq-profile.md](notes/eq-profile.md)). Captures:
+  `bench/2026-12-25-1935-*` to `bench/2026-12-25-1937-*`,
+  [manifest](bench/MANIFEST.md).
