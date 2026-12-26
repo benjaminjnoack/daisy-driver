@@ -421,3 +421,12 @@ history. This repository restarted it on flowerbox as a submodule.
   no input and the knob full up, 215 mV with the tone and the knob at 0.3.
   Not checked: SW4 by hand, LED2's blinking, local mode, a guitar in this
   mode, power on and off.
+- 2026-12-26, user, 8b625b8 at the amp: with LED2 blinking (the level knob,
+  no matching) it "is immediately WAY better". So **level matching caused
+  the hesitation** first reported as a warble on 2026-12-14, and is removed:
+  VR1 is always the level, SW4 does nothing, and `match` and `vol` are gone.
+  Simulated: the output is identical to 8b625b8's level-knob mode in 162
+  runs with the hard-strummed guitar, and never passed 0.600 V over 52,488
+  combinations. **Not flashed or measured yet**; the tests' new drive gains
+  come from the simulation. Unlike before, the level knob applies as soon
+  as the pedal starts.

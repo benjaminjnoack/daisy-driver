@@ -32,11 +32,11 @@ def bypass_db(pedal, bench):
 
 
 @pytest.mark.parametrize("drive,lo,hi,gain", [
-    (0.0, 0, 0.15, 0.0), (0.3, 0.9, 1.3, 0.0), (0.5, 11.5, 13.5, -0.07),
-    (0.65, 30, 32.5, -0.41), (1.0, 39, 41, -0.71)])
+    (0.0, 0, 0.15, -0.06), (0.3, 0.9, 1.3, -0.36), (0.5, 11.5, 13.5, 0.51),
+    (0.65, 30, 32.5, 1.91), (1.0, 39, 41, 2.06)])
 def test_drive_sets_the_distortion(pedal, bench, check, bypass_db, drive, lo, hi, gain):
-    """The taper of notes/drive-curve.md, at nearly the same loudness: the
-    fundamental falls by `gain` as the harmonics take their share."""
+    """The taper of notes/drive-curve.md, and the fixed gain: a 150 mV
+    tone's fundamental moves by `gain` dB (effect.cpp simulated, 2026-12-26)."""
     pedal.set("drive", drive)
     r = bench.tone()
     check("thd_pct", r["thd"] * 100, lo, hi)
@@ -51,44 +51,18 @@ def test_mix_down_is_dry(pedal, bench, check, bypass_db):
     check("thd_pct", r["thd"] * 100, *BYPASS_THD_PCT)
 
 
-def test_level_matching(pedal, bench, check, bypass_db):
-    """A 12 dB boost is there with matching off and levelled out with it on."""
-    pedal.set("mid", 1.0)
-    check("matched_db", bench.tone()["gain_db"] - bypass_db, -0.1, 0.1)
-    pedal.set("match", "off")
-    want = eq_model.model_db(1000.0, 0, 1, 1, 1160, MID_Q)
-    check("unmatched_db", bench.tone()["gain_db"] - bypass_db, want - 0.2, want + 0.2)
-
-
-@pytest.mark.parametrize("mid", [0.5, 1.0])
-def test_unmatched_output_is_capped(pedal, bench, check, mid):
-    """Full drive with matching off stays near playing level (150 mV peak),
-    with and without input. Uncapped it would reach 2.9 V, which through an
-    amp was as loud as it goes (STATUS.md, 2026-12-26)."""
-    pedal.set("mid", mid)
-    pedal.set("match", "off")
-    pedal.set("drive", 1.0)
-    r = bench.tone()
-    check("peak_v", max(abs(r["pk_pos"]), abs(r["pk_neg"])), 0.05, 0.3)
-    check("noise_rms_v", bench.noise()["rms"], 0, 0.2)
-
-
 @pytest.mark.parametrize("level,want,thd", [
     (0.25, -12.04, 0.6), (0.5, 0.0, 0.15), (0.7, 5.85, 0.15)])
 def test_level_knob(pedal, bench, check, bypass_db, level, want, thd):
-    """The level knob does nothing with vol on matched. On knob it follows
-    its square law, 0 dB at noon. At 0.25 the tone is only 38 mV, where
+    """The level knob follows its square law, 0 dB at noon. At 0.25 the tone is only 38 mV, where
     bypass itself reads 0.39-0.42 % (2026-12-26), hence the wider limit."""
     pedal.set("level", level)
-    check("matched_db", bench.tone()["gain_db"] - bypass_db, -0.1, 0.1)
-    pedal.set("vol", "knob")
     r = bench.tone()
     check("knob_db", r["gain_db"] - bypass_db, want - 0.1, want + 0.1)
     check("knob_thd_pct", r["thd"] * 100, 0, thd)
 
 
 def test_level_down_is_silent(pedal, bench, check):
-    pedal.set("vol", "knob")
     pedal.set("drive", 1.0)
     pedal.set("level", 0.0)
     check("rms_v", bench.tone()["rms_ac"], 0, 0.002)
@@ -102,7 +76,6 @@ def test_level_knob_is_limited(pedal, bench, check, drive):
     measured 0.62-0.84 V (bench/2026-12-26-1425-j3-vol-knob-limit-overshoot.png)."""
     for k in ("level", "mid"):
         pedal.set(k, 1.0)
-    pedal.set("vol", "knob")
     pedal.set("drive", drive)
     for amp in (0.15, 1.3):
         r = bench.tone(amp=amp)
@@ -123,18 +96,20 @@ def test_eq_follows_the_model(pedal, bench, check, control, value, midf):
     pedal.set("midf", midf)
     pedal.set(control, value)
     knobs = {"tight": 0.0, "tone": 1.0, "mid": 0.5, control: value}
+    # Down 6.2 dB for a full mid boost, to stay below the limiter's knee
+    level = 0.35 if value == 1.0 and control == "mid" else 0.5
+    pedal.set("level", level)
     freqs, db = bench.response()
+    db = db - 20 * np.log10(4 * level**2)
     want = eq_model.model_db(freqs, knobs["tight"], knobs["tone"], knobs["mid"], int(midf), MID_Q)
     check("worst_error_db", np.max(np.abs(db - want)[want > -20]), 0, 0.3)
 
 
-def test_quiet_without_input(pedal, bench, check):
-    """Level matching keeps full drive from raising the noise floor."""
-    pedal.set("fx", "off")
-    dry = bench.noise()["rms"]
-    pedal.set("fx", "on")
+def test_hum_without_input(pedal, bench, check):
+    """Full drive raises the noise, as on any high-gain pedal, but keeps it
+    well under playing level (106 mV rms) with the level at noon."""
     pedal.set("drive", 1.0)
-    check("noise_vs_bypass", bench.noise()["rms"] / dry, 0, 2)
+    check("noise_rms_v", bench.noise()["rms"], 0, 0.02)
 
 
 def test_cpu_load(pedal, check):

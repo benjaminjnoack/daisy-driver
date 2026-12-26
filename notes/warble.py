@@ -1,5 +1,7 @@
 """Bench test for the "warble": does the output level move, and why?
 
+Only for firmware and effect.cpp up to 7903211, which still had level matching.
+
 Run from the repository's top, on the bench with no amp: standard setup, SW2
 on remote. Takes about a minute. Other controls as the user played them on
 2026-12-26 (tight 0.51, tone 0.49, midf 1160), wet only, vol matched.

@@ -1,5 +1,7 @@
 """Bench test: how much aliasing the clipper makes, against drive, mid and pitch.
 
+Only for firmware and effect.cpp up to 7903211, which still had level matching.
+
 Run from the repository's top, on the bench with no amp: standard setup, SW2
 on remote; about 45 s. Matching on, wet only, tight 0.51, tone 0.49, midf
 1160, 150 mV peak in. The clipper runs at the audio rate, so harmonic k of a

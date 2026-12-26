@@ -3,7 +3,7 @@
 # reports.
 TARGET = daisy-driver
 
-# Balance (level matching), ATone (tight) and Tone are in DaisySP's LGPL
+# ATone (tight) and Tone are in DaisySP's LGPL
 # part: flowerbox/docs/daisysp.md "LGPL modules".
 USE_DAISYSP_LGPL = 1
 

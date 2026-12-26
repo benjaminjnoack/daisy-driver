@@ -1,6 +1,8 @@
 """Run dry guitar recordings through effect.cpp on the computer, as it is and
 with two possible fixes for the "warble", and write WAVs to compare by ear.
 
+Only for firmware and effect.cpp up to 7903211, which still had level matching.
+
   python notes/render.py bench/2026-12-26-093[78]-j3-guitar-*.wav
 
 Input: bypass recordings from notes/record.py. Output, in build/warble-audio/:
