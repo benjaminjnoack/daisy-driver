@@ -73,16 +73,18 @@ def test_unmatched_output_is_capped(pedal, bench, check, mid):
     check("noise_rms_v", bench.noise()["rms"], 0, 0.2)
 
 
-@pytest.mark.parametrize("level,want", [(0.25, -12.04), (0.5, 0.0), (0.7, 5.85)])
-def test_level_knob(pedal, bench, check, bypass_db, level, want):
+@pytest.mark.parametrize("level,want,thd", [
+    (0.25, -12.04, 0.6), (0.5, 0.0, 0.15), (0.7, 5.85, 0.15)])
+def test_level_knob(pedal, bench, check, bypass_db, level, want, thd):
     """The level knob does nothing with vol on matched. On knob it follows
-    its square law, 0 dB at noon."""
+    its square law, 0 dB at noon. At 0.25 the tone is only 38 mV, where
+    bypass itself reads 0.39-0.42 % (2026-12-26), hence the wider limit."""
     pedal.set("level", level)
     check("matched_db", bench.tone()["gain_db"] - bypass_db, -0.1, 0.1)
     pedal.set("vol", "knob")
     r = bench.tone()
     check("knob_db", r["gain_db"] - bypass_db, want - 0.1, want + 0.1)
-    check("knob_thd_pct", r["thd"] * 100, 0, 0.15)
+    check("knob_thd_pct", r["thd"] * 100, 0, thd)
 
 
 def test_level_down_is_silent(pedal, bench, check):
@@ -94,15 +96,18 @@ def test_level_down_is_silent(pedal, bench, check):
 
 @pytest.mark.parametrize("drive", [0.0, 0.7, 1.0])
 def test_level_knob_is_limited(pedal, bench, check, drive):
-    """With every knob at its loudest the output stays under 0.6 V, plus
-    0.05 V for the leads and the codec's ripple, however hard the input."""
+    """With every knob at its loudest the limiter flattens the output at
+    0.6 V (0.61 at J3 with the leads' +0.2 dB), so its rms can't pass that.
+    The peak can: the codec's filter overshoots a sharp edge for some 20 us,
+    measured 0.62-0.84 V (bench/2026-12-26-1425-j3-vol-knob-limit-overshoot.png)."""
     for k in ("level", "mid"):
         pedal.set(k, 1.0)
     pedal.set("vol", "knob")
     pedal.set("drive", drive)
     for amp in (0.15, 1.3):
         r = bench.tone(amp=amp)
-        check(f"peak_v_{amp}", max(abs(r["pk_pos"]), abs(r["pk_neg"])), 0.1, 0.65)
+        check(f"peak_v_{amp}", max(abs(r["pk_pos"]), abs(r["pk_neg"])), 0.1, 0.9)
+        check(f"rms_v_{amp}", r["rms_ac"], 0.1, 0.63)
     check("noise_rms_v", bench.noise()["rms"], 0, 0.1)
 
 

@@ -134,7 +134,8 @@ constexpr float kUnmatchedMax   = 0.6f / kFullScaleVolts;
 
 // The same for vol on knob, which does go into an amp. The limiter leaves
 // everything below kLevelKnee alone, twice playing level, and rounds off
-// what is above it, never passing kLevelMax. For comparison, a guitar
+// what is above it, never passing kLevelMax. (At J3 the codec's filter
+// overshoots sharp edges, to 0.84 V for some 20 us.) For comparison, a guitar
 // strummed as hard as it goes peaks at 1.28 V in bypass (STATUS.md,
 // 2026-12-26).
 constexpr float kLevelKnee = 0.3f / kFullScaleVolts;
