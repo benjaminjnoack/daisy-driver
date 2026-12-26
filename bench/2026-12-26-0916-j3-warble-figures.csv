@@ -1,0 +1,59 @@
+test,signal,condition,figure,value
+A,beat 4 Hz,bypass,level_swing_db,14.885
+A,beat 4 Hz,drive 0.5 mid 0.5 match on,level_swing_db,14.260
+A,beat 4 Hz,drive 0.5 mid 0.5 match off,level_swing_db,12.353
+A,beat 4 Hz,drive 0.5 mid 0.85 match on,level_swing_db,14.268
+A,beat 4 Hz,drive 0.5 mid 0.85 match off,level_swing_db,12.408
+A,beat 4 Hz,drive 0.99 mid 0.5 match on,level_swing_db,11.586
+A,beat 4 Hz,drive 0.99 mid 0.5 match off,level_swing_db,0.231
+A,beat 4 Hz,drive 0.99 mid 0.85 match on,level_swing_db,11.552
+A,beat 4 Hz,drive 0.99 mid 0.85 match off,level_swing_db,0.540
+A,beat 8 Hz,bypass,level_swing_db,14.780
+A,beat 8 Hz,drive 0.5 mid 0.5 match on,level_swing_db,13.498
+A,beat 8 Hz,drive 0.5 mid 0.5 match off,level_swing_db,12.341
+A,beat 8 Hz,drive 0.5 mid 0.85 match on,level_swing_db,13.521
+A,beat 8 Hz,drive 0.5 mid 0.85 match off,level_swing_db,12.429
+A,beat 8 Hz,drive 0.99 mid 0.5 match on,level_swing_db,8.102
+A,beat 8 Hz,drive 0.99 mid 0.5 match off,level_swing_db,0.251
+A,beat 8 Hz,drive 0.99 mid 0.85 match on,level_swing_db,8.017
+A,beat 8 Hz,drive 0.99 mid 0.85 match off,level_swing_db,0.692
+A,beat 16 Hz,bypass,level_swing_db,14.712
+A,beat 16 Hz,drive 0.5 mid 0.5 match on,level_swing_db,12.611
+A,beat 16 Hz,drive 0.5 mid 0.5 match off,level_swing_db,12.076
+A,beat 16 Hz,drive 0.5 mid 0.85 match on,level_swing_db,12.632
+A,beat 16 Hz,drive 0.5 mid 0.85 match off,level_swing_db,12.189
+A,beat 16 Hz,drive 0.99 mid 0.5 match on,level_swing_db,4.684
+A,beat 16 Hz,drive 0.99 mid 0.5 match off,level_swing_db,0.258
+A,beat 16 Hz,drive 0.99 mid 0.85 match on,level_swing_db,4.649
+A,beat 16 Hz,drive 0.99 mid 0.85 match off,level_swing_db,1.002
+A,"fifth, 8 Hz off",bypass,level_swing_db,7.715
+A,"fifth, 8 Hz off",drive 0.5 mid 0.5 match on,level_swing_db,6.061
+A,"fifth, 8 Hz off",drive 0.5 mid 0.5 match off,level_swing_db,6.022
+A,"fifth, 8 Hz off",drive 0.5 mid 0.85 match on,level_swing_db,5.899
+A,"fifth, 8 Hz off",drive 0.5 mid 0.85 match off,level_swing_db,5.881
+A,"fifth, 8 Hz off",drive 0.99 mid 0.5 match on,level_swing_db,0.879
+A,"fifth, 8 Hz off",drive 0.99 mid 0.5 match off,level_swing_db,0.648
+A,"fifth, 8 Hz off",drive 0.99 mid 0.85 match on,level_swing_db,1.207
+A,"fifth, 8 Hz off",drive 0.99 mid 0.85 match off,level_swing_db,1.006
+B,220-622 Hz,drive 0.99 mid 0.5 match on,rms_range_db,0.016
+B,220-622 Hz,drive 0.99 mid 0.5 match off,rms_range_db,0.390
+B,220-622 Hz,drive 0.99 mid 0.85 match on,rms_range_db,0.015
+B,220-622 Hz,drive 0.99 mid 0.85 match off,rms_range_db,0.830
+C,330 Hz,bypass,inharmonic_dbc,-55.916
+C,330 Hz,bypass,strongest_line_dbc,-76.393
+C,330 Hz,drive 0.99 mid 0.85 match on,inharmonic_dbc,-47.983
+C,330 Hz,drive 0.99 mid 0.85 match on,strongest_line_dbc,-62.214
+C,330 Hz,drive 0.99 mid 0.85 match off,inharmonic_dbc,-47.269
+C,330 Hz,drive 0.99 mid 0.85 match off,strongest_line_dbc,-61.541
+C,659 Hz,bypass,inharmonic_dbc,-55.041
+C,659 Hz,bypass,strongest_line_dbc,-76.670
+C,659 Hz,drive 0.99 mid 0.85 match on,inharmonic_dbc,-34.303
+C,659 Hz,drive 0.99 mid 0.85 match on,strongest_line_dbc,-38.689
+C,659 Hz,drive 0.99 mid 0.85 match off,inharmonic_dbc,-34.359
+C,659 Hz,drive 0.99 mid 0.85 match off,strongest_line_dbc,-38.729
+C,1318 Hz,bypass,inharmonic_dbc,-54.881
+C,1318 Hz,bypass,strongest_line_dbc,-74.325
+C,1318 Hz,drive 0.99 mid 0.85 match on,inharmonic_dbc,-31.883
+C,1318 Hz,drive 0.99 mid 0.85 match on,strongest_line_dbc,-36.839
+C,1318 Hz,drive 0.99 mid 0.85 match off,inharmonic_dbc,-31.852
+C,1318 Hz,drive 0.99 mid 0.85 match off,strongest_line_dbc,-36.834

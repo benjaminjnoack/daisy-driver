@@ -244,3 +244,24 @@ history. This repository restarted it on flowerbox as a submodule.
   3 mV from a guitar out at 2.3 V peak (calculated), so string noise, hum or
   feedback was enough. The quiet tone's source is still open; the guitar
   and amp were not part of the 09:07 bench captures.
+- 2026-12-26 09:16-09:18, **looked for the "warble"** the user heard next to
+  a BOSS OD-3 on 2026-12-14 (worse with drive and with mid boost). 0fbf84d,
+  bench, no amp, 150 mV peak in, tight 0.51, tone 0.49, midf 1160. Two
+  effects measured; which one is the warble is not settled.
+  **Level matching passes beating on.** Two tones 4 Hz apart (levels 1 and
+  0.7) at drive 0.99: J3's level swings 11.6 dB with matching on and 0.2-0.5
+  dB with it off, against 14.9 dB in bypass. At 8 Hz 8.1 dB, at 16 Hz 4.7
+  dB. Mid boost doesn't change it. A fifth 8 Hz out of tune: about 1 dB
+  either way.
+  **The clipper aliases at high drive.** Single tones: nothing above the
+  floor up to drive 0.7. At 0.99 the strongest line off the harmonics is -62
+  to -65 dBc for a 330 Hz tone, -36 to -45 at 659 Hz, -32 to -39 at 879 Hz
+  and -27 to -38 at 1318 Hz, at the predicted fold-back frequencies from
+  659 Hz up. Matching makes no difference. Mid boost can raise single lines
+  (659 Hz: -44.8 to -36.3 dBc from flat to +12 dB) but not always.
+  Not measured: the OD-3 with the same signals, a guitar, drive between 0.7
+  and 0.99.
+  [`notes/warble.py`](notes/warble.py), [`notes/aliasing.py`](notes/aliasing.py),
+  [plot](bench/2026-12-26-0916-j3-warble.png),
+  [aliasing figures](bench/2026-12-26-0917-j3-aliasing-figures.csv),
+  [manifest](bench/MANIFEST.md).
