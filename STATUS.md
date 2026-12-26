@@ -227,3 +227,20 @@ history. This repository restarted it on flowerbox as a submodule.
   [flat](bench/2026-12-26-0907-j3-idle-match-off-flat.png),
   [manifest](bench/MANIFEST.md). Left on the board: 0fbf84d, matching on,
   drive 1 and EQ flat over J7. Not checked: the controls by hand, playing.
+- 2026-12-26, user, **the order of events at the amp that morning**
+  (corrects the two entries above, which treat the tone and the scream as
+  one sound). Only a guitar was on the input, d58ecaf on the board.
+  1. Pedal in front of the amp, played normally for a while.
+  2. High drive and boosted mid set (drive 0.99, mid 0.85, tight 0.51, tone
+     0.49, read over J7 at 09:05).
+  3. Amp muted by switching to its dirty channel, at volume 0 and gain 0.
+  4. USB cable connected to the pedal.
+  5. `set match off`: a **quiet tone** at once, through the muted channel, no
+     louder than single-coil hum at the usual 8:00 volume.
+  6. Unmuted, guitar in hand: **"insanely loud distortion, screaming high
+     gain", like a Marshall stack at 10**.
+
+  The scream needs no tone to explain it: at drive 1 the old firmware put
+  3 mV from a guitar out at 2.3 V peak (calculated), so string noise, hum or
+  feedback was enough. The quiet tone's source is still open; the guitar
+  and amp were not part of the 09:07 bench captures.
