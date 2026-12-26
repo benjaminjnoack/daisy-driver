@@ -13,10 +13,9 @@ trim. Tight and tone are DaisySP's first-order `ATone` and `Tone`; the mid
 is a peaking filter from the RBJ Audio EQ Cookbook. `Balance`, `ATone` and
 `Tone` are in DaisySP's LGPL part (`USE_DAISYSP_LGPL = 1`).
 
-Daisy Driver is Pedal-Overdrive (d3c2255) ported onto
-[flowerbox](https://github.com/benjaminjnoack/flowerbox), with the same DSP
-and the same libDaisy and DaisySP commits. flowerbox is the submodule
-`flowerbox/` and supplies the hardware, audio callback, remote control,
+Daisy Driver is built on
+[flowerbox](https://github.com/benjaminjnoack/flowerbox), the submodule
+`flowerbox/`, which supplies the hardware, audio callback, remote control,
 docs and bench tools; this repository holds only the effect
 (`effect.cpp`), its notes and its measurements.
 
@@ -103,14 +102,14 @@ three EQ controls against `notes/eq_model.py`, the noise and the CPU load.
 
 ## Design notes
 
-Measured on Pedal-Overdrive with this same DSP:
+Measured on this pedal (2026-12-25, firmware facb221):
 
 - [notes/drive-curve.md](notes/drive-curve.md): why the drive is 0 to
   +60 dB linear in dB. Clean to saturated takes about a third of the
   knob's travel at any input level from 20 mV to 1 V.
 - [notes/eq-profile.md](notes/eq-profile.md): tight, tone and mid
   frequency responses. All three match their filter equations to within
-  0.6, 0.26 and 0.12 dB.
+  0.48, 0.13 and 0.07 dB.
 
 ## Layout
 

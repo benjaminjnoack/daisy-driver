@@ -1,9 +1,9 @@
 # Plots notes/eq-<param>.png from a `scope.py response` capture: measured
 # curves (effect / bypass) and the eq_model.py prediction for each setting.
 # Run from the repo root:
-#   .venv/bin/python notes/eq-profile.py tight bench/<capture>-j3-response-tight-nomatch.csv
+#   .venv/bin/python notes/eq-profile.py tight bench/<capture>-j3-response-tight.csv
 #   .venv/bin/python notes/eq-profile.py mid <csv> <csv> <csv> [freqs] [Q] [out]
-#     e.g. ... mid a.csv b.csv c.csv 500,750,1200 0.7 notes/eq-mid.png
+#     e.g. ... mid a.csv b.csv c.csv 750,1160,1800 1.4 notes/eq-mid.png
 # Colours: ordinal blue ramp (steps 250/350/500/600/700), validated with the
 # dataviz skill's validate_palette.js --ordinal (5 is the most it separates);
 # the setting at 0 is drawn in neutral grey as the baseline.
@@ -21,13 +21,13 @@ plt.rcParams.update({'font.size': 10, 'axes.edgecolor': '#bbbbbb', 'axes.labelco
                      'xtick.color': '#555555', 'ytick.color': '#555555'})
 
 if param == 'mid':
-    # notes/eq-profile.py mid <csv> <csv> <csv> [freqs, default 500,750,1200] [Q, default 0.7] [out png]
+    # notes/eq-profile.py mid <csv> <csv> <csv> [freqs, default 750,1160,1800] [Q, default 1.4] [out png]
     # Diverging: cut in blue, boost in red, flat in grey (palette's
     # blue<->red pair; light steps sit below 3:1, so every curve is also
     # labelled directly and the numbers are in notes/eq-profile.md).
     colors = {-12: '#1757ac', -6: '#6aabf1', 0: '#9a9a9a', 6: '#f08a8a', 12: '#c62e2f'}
-    mfs = [int(x) for x in (sys.argv[5] if len(sys.argv) > 5 else '500,750,1200').split(',')]
-    q = float(sys.argv[6]) if len(sys.argv) > 6 else 0.7
+    mfs = [int(x) for x in (sys.argv[5] if len(sys.argv) > 5 else '750,1160,1800').split(',')]
+    q = float(sys.argv[6]) if len(sys.argv) > 6 else 1.4
     out = sys.argv[7] if len(sys.argv) > 7 else 'notes/eq-mid.png'
     fig, axes = plt.subplots(1, 3, figsize=(14, 5.2), sharey=True)
     for ax, mf, pth in zip(axes, mfs, sys.argv[2:5]):

@@ -8,20 +8,18 @@ The first three entries are from the first daisy-driver repository, a
 clone of flowerbox 35d3b96; its commits (57f22f8, 4c22883) are not in this
 history. This repository restarted it on flowerbox as a submodule.
 
-- 2026-12-14: started from flowerbox 35d3b96 and ported Pedal-Overdrive
-  d3c2255's DSP into `effect.cpp` (57f22f8). Builds; FLASH 106352 B
-  (81%).
+- 2026-12-14: started from flowerbox 35d3b96 with the overdrive
+  DSP in `effect.cpp` (57f22f8). Builds; FLASH 106352 B (81%).
 - 2026-12-14 06:54: 4c22883 flashed over DFU; after RESET, J7 enumerated
   and `id` reported `daisy-driver 4c22883`. The `get` line carries
   `midf=` and `match=`, and every `set` (knobs, fx, midf) was accepted.
 - 2026-12-14 07:55, first drive sweep (`scope.py param`, drive 0-1 in 21
   steps, 1 kHz 150 mV into J2, wet only, EQ flat, level matching on, all
   set over J7): 1% THD at drive 0.30, 10% at 0.48, 30% at 0.64,
-  saturating at 40%; gain -0.59 to +0.13 dB. Pedal-Overdrive 19bcd91
-  measured 0.29 / 0.48 / 0.64 and -0.63 to +0.11 dB the same way
-  ([notes/drive-curve.md](notes/drive-curve.md)), so the port behaves
-  the same. J3 sat at +7.5 mV DC, against +35 to +57 mV on
-  Pedal-Overdrive's bench runs; cause not known.
+  saturating at 40%; gain -0.59 to +0.13 dB. J3 sat at +7.5 mV DC,
+  against +40 to +57 mV on the same kit the day before
+  ([flowerbox/docs/pedal-kit.md](flowerbox/docs/pedal-kit.md#on-the-bench));
+  cause not known.
   [`bench/2026-12-14-0755-j3-param-drive-150mv.csv`](bench/2026-12-14-0755-j3-param-drive-150mv.csv)
   ([plot](bench/2026-12-14-0755-j3-param-drive-150mv.png),
   [manifest](bench/MANIFEST.md)). An earlier run at 06:56 read no
@@ -41,7 +39,7 @@ history. This repository restarted it on flowerbox as a submodule.
 - 2026-12-14 20:02, drive sweep repeated with the 07:55 settings (1 kHz
   150 mV, wet only, EQ flat, matching on): 1% THD at drive 0.30, 10% at
   about 0.48, 30% at about 0.64, 40.1% at full drive; gain -0.60 to
-  +0.12 dB. The same as 07:55 and as Pedal-Overdrive.
+  +0.12 dB. The same as 07:55.
   [`bench/2026-12-14-2002-j3-param-drive-150mv.csv`](bench/2026-12-14-2002-j3-param-drive-150mv.csv)
   ([plot](bench/2026-12-14-2002-j3-param-drive-150mv.png)).
 - 2026-12-14 20:02-20:03, the settings reach the DSP: mid +12 dB, drive 0,

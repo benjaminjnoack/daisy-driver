@@ -1,6 +1,5 @@
-// Daisy Driver: a mono guitar overdrive, ported from Pedal-Overdrive
-// d3c2255 (its main.cpp): same DSP, same libraries
-// (flowerbox/docs/sources.md). The interface is flowerbox/core/effect.h.
+// Daisy Driver: a mono guitar overdrive. The interface is
+// flowerbox/core/effect.h.
 //
 // Signal chain:
 //   guitar -> tight -> overdrive -> tone -> mid -> level matching
@@ -15,8 +14,7 @@
 // boosting the mids raises them relative to the rest of the spectrum rather
 // than raising the volume.
 //
-// Measurements of this DSP (made on Pedal-Overdrive): notes/drive-curve.md,
-// notes/eq-profile.md.
+// Measurements: notes/drive-curve.md, notes/eq-profile.md.
 #include "effect.h"
 #include "daisysp.h"
 #include "pedal_devkit.h"
@@ -166,8 +164,8 @@ void SetParams(const Params& p)
 
     // VR3: drive, 0..1 -> 0..+60 dB of gain into the soft clipper, linear
     // in dB. Replaces DaisySP's Overdrive::SetDrive curve, which spent 0-0.3
-    // of the knob on gains that never clip and 0.3-1 on +1 to +70 dB
-    // (measured, notes/drive-curve.md). The clipper is the one Overdrive
+    // of the knob on gains that never clip and 0.3-1 on -1 to +70 dB
+    // (notes/drive-curve.md). The clipper is the one Overdrive
     // uses (DaisySP Source/Utility/dsp.h:242 SoftClip); its output gain is
     // left out because Balance sets the level afterwards.
     drive_gain = powf(10.0f, 60.0f * k[KNOB_DRIVE] / 20.0f);

@@ -21,7 +21,7 @@ def peq(f,f0,q,gdb):
     b=[1+al*A,-2*cw,1-al*A]; a=[1+al/A,-2*cw,1-al/A]; zz=z(f)
     return (b[0]+b[1]*zz+b[2]*zz**2)/(a[0]+a[1]*zz+a[2]*zz**2)
 def kf(k,lo,hi): return lo*(hi/lo)**k
-def model_db(f,tight,tone_k,mid_k,midf,q=0.7):
+def model_db(f,tight,tone_k,mid_k,midf,q=1.4):
     H=atone(f,kf(tight,20,800))*tone(f,kf(tone_k,800,12000))*peq(f,midf,q,(mid_k-0.5)*24)
     return 20*np.log10(np.abs(H))
 def load(path):
