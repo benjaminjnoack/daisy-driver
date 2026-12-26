@@ -265,3 +265,14 @@ history. This repository restarted it on flowerbox as a submodule.
   [plot](bench/2026-12-26-0916-j3-warble.png),
   [aliasing figures](bench/2026-12-26-0917-j3-aliasing-figures.csv),
   [manifest](bench/MANIFEST.md).
+- 2026-12-26 09:33, **guitar in J2 on the bench, not played** (user plugged
+  it in; no amp, 0fbf84d). The pickup brings in mains hum: in bypass the
+  strongest line at J3 is 540 Hz (9 x 60 Hz) at 0.18 mV peak, then 60 Hz at
+  0.15 mV. With matching off and full drive, 540 Hz is 10.3 mV with the
+  output cap, about 0.2 V without it (calculated). Neither 540 Hz nor any
+  other mains line stood out at 09:07 without the guitar. So the quiet tone
+  heard at the amp that morning was probably this hum; its pitch there was
+  not measured. Recorded with the new [`notes/record.py`](notes/record.py):
+  [bypass](bench/2026-12-26-0933-j3-guitar-idle-bypass.wav),
+  [matching off, full drive](bench/2026-12-26-0933-j3-guitar-idle-match-off-drive-max.wav),
+  [manifest](bench/MANIFEST.md).
