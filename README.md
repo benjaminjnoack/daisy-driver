@@ -10,8 +10,11 @@ the drive knob, linear in dB. DaisySP's `Balance` matches the overdriven
 signal to the dry guitar's loudness, so the drive knob changes tone rather
 than volume and switching the effect on and off stays level.
 
-Chain: tight → overdrive → tone → mid → level matching → mix with dry →
-trim. Tight and tone are DaisySP's first-order `ATone` and `Tone`; the mid
+SW4 switches to a level knob instead, as on an analog pedal, to compare the
+two by ear: matching lags sudden changes in playing, a fixed level can't.
+
+Chain: tight → overdrive → tone → mid → level matching (or a fixed gain) →
+mix with dry → level knob and limiter (level knob only). Tight and tone are DaisySP's first-order `ATone` and `Tone`; the mid
 is a peaking filter from the RBJ Audio EQ Cookbook. `Balance`, `ATone` and
 `Tone` are in DaisySP's LGPL part (`USE_DAISYSP_LGPL = 1`).
 
@@ -25,8 +28,8 @@ docs and bench tools; this repository holds only the effect
 
 | Control | Function |
 |---------|----------|
-| Knob 1 (VR1) | Level trim while the effect is on: -12 dB to +12 dB, centre = same loudness as the dry guitar. Only while the trim is on (SW4); otherwise the trim is 0 dB |
-| Button SW4 | Trim on/off: off after reset (0 dB, VR1 ignored); each press toggles. Set VR1 near noon before turning it on, as it takes effect from where it stands |
+| Knob 1 (VR1) | Level while the effect is on, only with SW4 on level knob: silent fully down, about playing level at noon, +12 dB fully up. Limited to 0.6 V peak. Drive and mid boost change the volume too, so reset it after turning them |
+| Button SW4 | Volume: level matching (after reset; VR1 ignored) or level knob; each press toggles. Turn VR1 down before switching to the knob, as it takes effect from where it stands |
 | Knob 2 (VR2) | Mix: fully down = dry, fully clockwise = full drive |
 | Knob 3 (VR3) | Drive: gain into the clipper, 0 dB to +60 dB, linear in dB |
 | Knob 4 (VR4) | Tight: high-pass before the overdrive, 20 Hz (full bass) to 800 Hz (tight) |
@@ -36,7 +39,7 @@ docs and bench tools; this repository holds only the effect
 | Toggle SW3 | Effect on (lever away from the USB-C ports) / bypass |
 | Toggle SW2 | Local (lever away from the USB-C ports) / remote (towards them) |
 | LED1 (red) | Lit while the effect is on |
-| LED2 (RGB) | Mid frequency: blue 750 Hz, green 1.16 kHz, red 1.8 kHz |
+| LED2 (RGB) | Mid frequency: blue 750 Hz, green 1.16 kHz, red 1.8 kHz. Steady with level matching, blinking with the level knob |
 | Seed3 user LED (on the module) | Remote-control traffic: lit while a command is handled (at least 50 ms) |
 
 Connections: guitar into IN LEFT (J2). OUT LEFT (J3) and OUT RIGHT (J5)
@@ -61,7 +64,7 @@ setting).
 | `set fx on\|off` | Effect on / bypass (SW3's job in local mode) |
 | `set midf 750\|1160\|1800` | Mid frequency (SW1's job in local mode) |
 | `set match on\|off` | Level matching on or off; a test switch for measuring the filters alone. **Bench only: NEVER turn it off with an amp connected, at any volume.** Since 2026-12-26 the output is then capped (clipped signal about 150 mV peak, never above 0.6 V), but firmware before that can reach full scale, about 2.9 V |
-| `set trim on\|off` | Trim on (VR1 / `level` applies) or off (0 dB) (SW4's job in local mode) |
+| `set vol matched\|knob` | Level matching, or VR1 / `level` as a level knob (SW4's job in local mode); `match` does nothing on `knob` |
 | `stream <0..100>` | `state` lines at that rate (Hz); 0 stops |
 | `help` | The command list |
 
@@ -99,7 +102,8 @@ newer flowerbox: `flowerbox/tools/update.sh`.
 
 `make test` needs the bench setup and SW2 on remote
 ([flowerbox/docs/testing.md](flowerbox/docs/testing.md)). Besides the tests
-every pedal shares, it checks the drive curve, level matching, mix, trim, the
+every pedal shares, it checks the drive curve, level matching, mix, the level
+knob and its limit, the
 three EQ controls against `notes/eq_model.py`, the noise and the CPU load.
 
 ## Design notes
@@ -117,7 +121,7 @@ Measured on this pedal (2026-12-25, firmware facb221):
 
 | Path | What |
 |------|------|
-| `effect.cpp` | The overdrive: knob names, the `midf`, `match` and `trim` settings, `Init`, `SetParams`, `Process`, LED2 in `UpdateUi` |
+| `effect.cpp` | The overdrive: knob names, the `midf`, `match` and `vol` settings, `Init`, `SetParams`, `Process`, LED2 in `UpdateUi` |
 | `Makefile` | `TARGET`, the LGPL flag; includes `flowerbox/pedal.mk` |
 | `flowerbox/` | flowerbox, pinned: core firmware, docs, bench tools, libDaisy and DaisySP |
 | `tests/` | Bench tests of the effect, run by `make test` |

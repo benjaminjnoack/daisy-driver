@@ -2,7 +2,7 @@
 
 Run from the repository's top, on the bench with no amp: standard setup, SW2
 on remote. Takes about a minute. Other controls as the user played them on
-2026-12-26 (tight 0.51, tone 0.49, midf 1160), wet only, trim off.
+2026-12-26 (tight 0.51, tone 0.49, midf 1160), wet only, vol matched.
   A  Two tones that beat, 150 mV peak: how far the output level swings over
      a beat, in bypass and with matching on and off.
   B  One steady tone stepped in pitch: how far its output level moves.
@@ -54,7 +54,7 @@ before = ped.state()
 dev = scope.AD2()
 figures, waves = [], {}
 try:
-    for k, v in dict(fx="on", match="on", trim="off", midf="1160", mix=1, tight=0.514, tone=0.491).items():
+    for k, v in dict(fx="on", match="on", vol="matched", midf="1160", mix=1, tight=0.514, tone=0.491).items():
         ped.set(k, v)
     t = np.arange(4096) / 4096
     for name, parts in SIGNALS.items():
@@ -106,7 +106,7 @@ try:
             figures.append(("C", f"{f0:.0f} Hz", label, "inharmonic_dbc", 10 * np.log10(P[ok & ~h].sum() / fund)))
             figures.append(("C", f"{f0:.0f} Hz", label, "strongest_line_dbc", 10 * np.log10(P[ok & ~h].max() / P.max())))
 finally:
-    for k in ("fx", "match", "trim", "midf", "level", "mix", "drive", "tight", "mid", "tone"):
+    for k in ("fx", "match", "vol", "midf", "level", "mix", "drive", "tight", "mid", "tone"):
         if k in before:
             ped.set(k, "on" if k == "match" else before[k])
     dev.close()

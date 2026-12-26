@@ -60,14 +60,12 @@ def test_level_matching(pedal, bench, check, bypass_db):
     check("unmatched_db", bench.tone()["gain_db"] - bypass_db, want - 0.2, want + 0.2)
 
 
-@pytest.mark.parametrize("mid,trim", [(0.5, "off"), (1.0, "off"), (1.0, "on")])
-def test_unmatched_output_is_capped(pedal, bench, check, mid, trim):
+@pytest.mark.parametrize("mid", [0.5, 1.0])
+def test_unmatched_output_is_capped(pedal, bench, check, mid):
     """Full drive with matching off stays near playing level (150 mV peak),
     with and without input. Uncapped it would reach 2.9 V, which through an
     amp was as loud as it goes (STATUS.md, 2026-12-26)."""
-    pedal.set("level", 1.0)
     pedal.set("mid", mid)
-    pedal.set("trim", trim)
     pedal.set("match", "off")
     pedal.set("drive", 1.0)
     r = bench.tone()
@@ -75,14 +73,37 @@ def test_unmatched_output_is_capped(pedal, bench, check, mid, trim):
     check("noise_rms_v", bench.noise()["rms"], 0, 0.2)
 
 
-@pytest.mark.parametrize("level", [0.0, 0.5, 1.0])
-def test_trim(pedal, bench, check, bypass_db, level):
-    """The level knob spans -12 to +12 dB, and only with the trim on."""
+@pytest.mark.parametrize("level,want", [(0.25, -12.04), (0.5, 0.0), (0.7, 5.85)])
+def test_level_knob(pedal, bench, check, bypass_db, level, want):
+    """The level knob does nothing with vol on matched. On knob it follows
+    its square law, 0 dB at noon."""
     pedal.set("level", level)
-    check("trim_off_db", bench.tone()["gain_db"] - bypass_db, -0.1, 0.1)
-    pedal.set("trim", "on")
-    want = (level - 0.5) * 24
-    check("trim_on_db", bench.tone()["gain_db"] - bypass_db, want - 0.1, want + 0.1)
+    check("matched_db", bench.tone()["gain_db"] - bypass_db, -0.1, 0.1)
+    pedal.set("vol", "knob")
+    r = bench.tone()
+    check("knob_db", r["gain_db"] - bypass_db, want - 0.1, want + 0.1)
+    check("knob_thd_pct", r["thd"] * 100, 0, 0.15)
+
+
+def test_level_down_is_silent(pedal, bench, check):
+    pedal.set("vol", "knob")
+    pedal.set("drive", 1.0)
+    pedal.set("level", 0.0)
+    check("rms_v", bench.tone()["rms_ac"], 0, 0.002)
+
+
+@pytest.mark.parametrize("drive", [0.0, 0.7, 1.0])
+def test_level_knob_is_limited(pedal, bench, check, drive):
+    """With every knob at its loudest the output stays under 0.6 V, plus
+    0.05 V for the leads and the codec's ripple, however hard the input."""
+    for k in ("level", "mid"):
+        pedal.set(k, 1.0)
+    pedal.set("vol", "knob")
+    pedal.set("drive", drive)
+    for amp in (0.15, 1.3):
+        r = bench.tone(amp=amp)
+        check(f"peak_v_{amp}", max(abs(r["pk_pos"]), abs(r["pk_neg"])), 0.1, 0.65)
+    check("noise_rms_v", bench.noise()["rms"], 0, 0.1)
 
 
 # Tolerance 0.3 dB: the runs on 2026-12-25 stayed within 0.15 dB. Points more

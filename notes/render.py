@@ -26,7 +26,8 @@ FULL = 2.94  # volts peak at J2/J3 for full scale, flowerbox/docs/pedal-kit.md
 (OUT / "pedal_devkit.h").write_text("""#pragma once
 namespace daisy { namespace pedal_devkit {
 struct Led { void Set(float, float, float) {} void Update() {} };
-struct Hardware { Led led2; }; } }
+struct Hardware { Led led2; }; }
+struct System { static unsigned GetNow() { return 0; } }; }
 """)
 (OUT / "main.cpp").write_text(r"""
 #include <cmath>
@@ -59,7 +60,7 @@ int main(int argc, char**) {
     effect::Params q{};
     const float k[] = {0.5f, 1.0f, 0.993f, 0.514f, 0.847f, 0.491f}; // level mix drive tight mid tone
     for(int i = 0; i < 6; i++) q.knob[i] = k[i];
-    q.setting[0] = 1; q.setting[1] = argc < 2; q.setting[2] = 0; // 1160 Hz, matching on (off with an argument), trim off
+    q.setting[0] = 1; q.setting[1] = argc < 2; q.setting[2] = 0; // 1160 Hz, matching on (off with an argument), vol matched
     float x; long n = 0;
     while(fread(&x, 4, 1, stdin) == 1) { if(n++ % 48 == 0) effect::SetParams(q);
         x = effect::Process(x); fwrite(&x, 4, 1, stdout); } }

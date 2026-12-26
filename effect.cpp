@@ -2,9 +2,12 @@
 // flowerbox/core/effect.h.
 //
 // Signal chain:
-//   guitar -> tight -> overdrive -> tone -> mid -> level matching
-//   -> mix with dry -> trim
-// Level matching scales the overdriven signal to the RMS level of the dry
+//   guitar -> tight -> overdrive -> tone -> mid -> volume -> mix with dry
+//   -> level knob and limiter (only with vol on knob)
+// SW4 picks how the volume is set (the vol setting), to compare by ear:
+// level matching, or a fixed gain and a level knob, as on an analog pedal.
+// Matching lags sudden changes in playing (STATUS.md, 2026-12-26); a fixed
+// gain has nothing to lag. Level matching scales the overdriven signal to the RMS level of the dry
 // guitar with DaisySP's Balance (LGPL), so drive, tight and tone change the
 // sound, not the loudness, and mixing two signals of the same level keeps
 // the volume steady across the mix knob. The filters are DaisySP's
@@ -48,22 +51,25 @@ enum Knob
 //          alone. On after reset and whenever SW2 goes back to local.
 //          Off, the output is held near playing level (kUnmatchedClip),
 //          but is still for the bench only: never into an amp.
-//   trim:  SW4, whether VR1 (level trim) is used. Off after reset: the
-//          trim is 0 dB and VR1 does nothing. Each press of SW4 toggles
-//          it; when on, VR1 sets the trim from where it stands, so set
-//          VR1 near noon (0 dB) before pressing.
+//   vol:   SW4, how the volume is set; each press toggles it.
+//          "matched" (after reset): level matching; VR1 does nothing.
+//          "knob": no matching. The drive's gain is offset by a fixed gain
+//          and VR1 is the level, silent to +12 dB, 0 dB at noon, never
+//          above kLevelMax. match has no effect. VR1 applies from where it
+//          stands, so turn it down before pressing.
 enum SettingIndex
 {
     SET_MIDF,
     SET_MATCH,
-    SET_TRIM,
+    SET_VOL,
 };
 const char* const kMidfNames[] = {"750", "1160", "1800", nullptr};
 const char* const kOnOff[]     = {"off", "on", nullptr};
+const char* const kVolNames[]  = {"matched", "knob", nullptr};
 const Setting     kSettings[]  = {
     {"midf", Source::kSw1, kMidfNames, 1},
     {"match", Source::kRemote, kOnOff, 1},
-    {"trim", Source::kSw4, kOnOff, 0},
+    {"vol", Source::kSw4, kVolNames, 0},
     {},
 };
 
@@ -126,9 +132,19 @@ constexpr float kFullScaleVolts = 2.94f;
 constexpr float kUnmatchedClip  = 0.15f / kFullScaleVolts;
 constexpr float kUnmatchedMax   = 0.6f / kFullScaleVolts;
 
+// The same for vol on knob, which does go into an amp. The limiter leaves
+// everything below kLevelKnee alone, twice playing level, and rounds off
+// what is above it, never passing kLevelMax. For comparison, a guitar
+// strummed as hard as it goes peaks at 1.28 V in bypass (STATUS.md,
+// 2026-12-26).
+constexpr float kLevelKnee = 0.3f / kFullScaleVolts;
+constexpr float kLevelMax  = 0.6f / kFullScaleVolts;
+
 float     unmatched_gain = 1.0f; // replaces level matching while it is off
+float     fixed_gain = 1.0f; // replaces level matching with vol on knob
 float     drive_gain = 1.0f; // linear gain into the soft clipper (VR3)
-float     trim       = 1.0f; // output trim (VR1)
+float     level      = 1.0f; // output level (VR1), with vol on knob
+bool      vol_knob   = false; // vol on knob
 bool      match      = true; // level matching on
 Balance   balance;           // scales the overdrive to the dry level
 ATone     tight;             // high-pass before the clipper
@@ -144,6 +160,17 @@ constexpr float kMidfHz[] = {750.0f, 1160.0f, 1800.0f};
 float KnobToFreq(float knob, float lo, float hi)
 {
     return lo * powf(hi / lo, knob);
+}
+
+// Straight up to kLevelKnee, then bends over to kLevelMax. SoftClip starts
+// with a slope of 1 and stays within +-1 (DaisySP Source/Utility/dsp.h:242).
+float Limit(float x)
+{
+    const float a = fabsf(x);
+    if(a <= kLevelKnee)
+        return x;
+    constexpr float range = kLevelMax - kLevelKnee;
+    return copysignf(kLevelKnee + range * SoftClip((a - kLevelKnee) / range), x);
 }
 } // namespace
 
@@ -163,15 +190,10 @@ void SetParams(const Params& p)
 {
     const float* k = p.knob;
 
-    // VR1: knob 0..1 -> -12..+12 dB -> linear gain, only while SW4 has
-    // turned the trim on; otherwise 0 dB whatever VR1 reads.
-    if(p.setting[SET_TRIM] == 1)
-    {
-        const float trim_db = (k[KNOB_LEVEL] - 0.5f) * 24.0f;
-        trim                = powf(10.0f, trim_db / 20.0f);
-    }
-    else
-        trim = 1.0f;
+    // VR1: level, a square law: silent fully down, 0 dB at noon, +12 dB
+    // fully up. Used only with vol on knob.
+    vol_knob = p.setting[SET_VOL] == 1;
+    level    = 4.0f * k[KNOB_LEVEL] * k[KNOB_LEVEL];
 
     // VR2: mix, linear crossfade. Linear suits two signals at the same level
     // that are largely in phase (the driven signal comes from the dry one).
@@ -182,7 +204,7 @@ void SetParams(const Params& p)
     // of the knob on gains that never clip and 0.3-1 on -1 to +70 dB
     // (notes/drive-curve.md). The clipper is the one Overdrive
     // uses (DaisySP Source/Utility/dsp.h:242 SoftClip); its output gain is
-    // left out because Balance sets the level afterwards.
+    // left out because the level is set afterwards.
     drive_gain = powf(10.0f, 60.0f * k[KNOB_DRIVE] / 20.0f);
 
     // VR4: tight. Fully down = full bass (20 Hz), fully clockwise = 800 Hz.
@@ -200,12 +222,15 @@ void SetParams(const Params& p)
     match = p.setting[SET_MATCH] == 1;
 
     // Matching off: undo the drive gain, so the output is no louder than the
-    // input apart from the EQ and trim, but not below the gain that puts the
-    // clipped signal at kUnmatchedClip after any mid boost and trim. A fixed
+    // input apart from the EQ, but not below the gain that puts the
+    // clipped signal at kUnmatchedClip after any mid boost. A fixed
     // gain, so waveforms and responses keep their shape; at drive 0 it is 1.
     const float mid_boost = fmaxf(powf(10.0f, (k[KNOB_MID] - 0.5f) * 1.2f), 1.0f);
-    const float after     = mid_boost * fmaxf(trim, 1.0f);
-    unmatched_gain        = fmaxf(1.0f / drive_gain, kUnmatchedClip / after);
+    unmatched_gain        = fmaxf(1.0f / drive_gain, kUnmatchedClip / mid_boost);
+
+    // vol on knob: the same, but mid boost adds volume, as on other pedals,
+    // instead of turning everything else down.
+    fixed_gain = fmaxf(1.0f / drive_gain, kUnmatchedClip);
 }
 
 float Process(float in)
@@ -213,20 +238,26 @@ float Process(float in)
     float dry = in;
     float pre = tight.Process(dry); // ATone takes a reference
     float sig = mid.Process(tone.Process(SoftClip(drive_gain * pre)));
-    // Balance runs even with matching off, so switching back doesn't jump.
+    // Balance runs even when it isn't used, so switching back doesn't jump.
     float wet = balance.Process(sig, dry);
+    if(vol_knob)
+    {
+        wet = sig * fixed_gain;
+        return Limit(mix.Process(dry, wet) * level); // takes references
+    }
     if(!match)
         wet = sig * unmatched_gain;
-    const float out = mix.Process(dry, wet) * trim; // CrossFade takes references
+    const float out = mix.Process(dry, wet);
     return match ? out : fclamp(out, -kUnmatchedMax, kUnmatchedMax);
 }
 
 // LED2 shows the mid frequency picked with SW1: blue 750 Hz, green
-// 1160 Hz, red 1800 Hz.
+// 1160 Hz, red 1800 Hz. Steady with vol on matched, blinking on knob.
 void UpdateUi(daisy::pedal_devkit::Hardware& hw, const Params& p, bool on)
 {
     (void)on;
-    const int f = p.setting[SET_MIDF];
+    const bool lit = p.setting[SET_VOL] == 0 || daisy::System::GetNow() % 500 < 350;
+    const int  f   = lit ? p.setting[SET_MIDF] : -1;
     hw.led2.Set(f == 2, f == 1, f == 0); // red, green, blue
     hw.led2.Update();
 }

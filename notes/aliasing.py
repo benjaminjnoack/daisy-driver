@@ -25,7 +25,7 @@ before = ped.state()
 dev = scope.AD2()
 rows, spectra = [], {}
 try:
-    for k, v in dict(fx="on", match="on", trim="off", midf="1160", mix=1, tight=0.514, tone=0.491).items():
+    for k, v in dict(fx="on", match="on", vol="matched", midf="1160", mix=1, tight=0.514, tone=0.491).items():
         ped.set(k, v)
     for f in (330, 659, 880, 1318):
         fs, n, f0 = scope.plan_rate(dev, f, 8192)
@@ -50,7 +50,7 @@ try:
             spectra[f0, drive, mid] = (fr, P)
             print("%7.1f Hz drive %.2f mid %.2f  off-harmonic %6.1f dBc  strongest %6.1f dBc at %7.0f Hz (fold-back %7.0f Hz, k=%d)" % rows[-1])
 finally:
-    for k in ("fx", "match", "trim", "midf", "level", "mix", "drive", "tight", "mid", "tone"):
+    for k in ("fx", "match", "vol", "midf", "level", "mix", "drive", "tight", "mid", "tone"):
         if k in before:
             ped.set(k, "on" if k == "match" else before[k])
     dev.close()

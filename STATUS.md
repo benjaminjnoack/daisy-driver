@@ -382,3 +382,20 @@ history. This repository restarted it on flowerbox as a submodule.
 
   So slower matching would make a hesitation worse. Planned by the user: a
   loop recorded on a BOSS RC-1, played into both DD and the OD-3.
+- 2026-12-26, user: the RC-1 loop won't work, as the RC-1 loses it when
+  powered off. Agreed to try a level knob instead of matching, switched
+  with SW4 so the two can be compared by ear.
+- 2026-12-26, **`vol` setting on SW4, replacing the trim: written and
+  simulated, not flashed or measured** (`effect.cpp` on the computer;
+  scripts not kept):
+  - `vol matched`, and matching off, give exactly the output of 441c4d4 in
+    18 runs with a guitar take.
+  - `vol knob` never passed 0.600 V over 52,488 combinations of settings,
+    level and signal, up to a full-scale input.
+  - The jumps of +12 and -12 dB simulated above settle at once with the knob
+    (at most 0.1 dB off), against up to 4.2 and 10.1 dB with matching.
+  - Loudness changes with drive and playing, as expected. Knob at noon,
+    drive 1, mid 0.847: +15.2 dB rms against the dry guitar for a gentle open
+    chord (25 mV rms), +1.4 dB for the hardest strums (179 mV rms).
+  - Hum: the idle guitar's 0.24 mV rms becomes 10.7 mV with the knob at
+    noon and drive 1, 1.3 mV at drive 0.7, 0.3 mV at 0.5. Matched: 0.24.
