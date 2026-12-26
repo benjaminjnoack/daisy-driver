@@ -364,3 +364,21 @@ history. This repository restarted it on flowerbox as a submodule.
   1.28 V. Guitar connected, not played, effect on: 3.0 mV peak
   (`bench/2026-12-26-1315-j3-guitar-humbucker-on-then-bypass.wav`, local only, [manifest](bench/MANIFEST.md)). Remote mode;
   local mode and power on/off not measured.
+- 2026-12-26, user, DD in front of the amp: thinks the "warble" is the level
+  matching, and "hesitation" is a better word. Easiest to bring out by
+  changing the guitar's output quickly: strumming a chord heavily but
+  slowly, or varying how hard the chords of a progression are strummed. No
+  sure method yet.
+  Simulated afterwards (`effect.cpp` on the computer, drive 0.993, tight
+  0.514, mid 0.847, tone 0.491; a synthetic chord whose level jumps; script
+  not kept). Output level against where it settles, dB:
+
+  | Jump | Version | 0-10 ms | 10-20 | 20-30 | 30-50 | 50-80 | 80-120 |
+  |---|---|---|---|---|---|---|---|
+  | +12 dB | as it is | -4.1 | -1.6 | -0.5 | -0.3 | -0.1 | 0 |
+  | +12 dB | matching at 1 Hz | -9.9 | -8.1 | -6.0 | -5.4 | -4.0 | -2.8 |
+  | -12 dB | as it is | +10.1 | +7.9 | +4.5 | +3.3 | +0.9 | +0.1 |
+  | either | matching off | 0 | 0 | 0 | 0 | 0 | 0 |
+
+  So slower matching would make a hesitation worse. Planned by the user: a
+  loop recorded on a BOSS RC-1, played into both DD and the OD-3.
