@@ -206,3 +206,24 @@ history. This repository restarted it on flowerbox as a submodule.
   above 0.6 V. With matching on, the figures are identical to before. The
   SRAM build compiles (22%). To do on the bench with no amp connected:
   `make test`, which has a new test for the cap.
+- 2026-12-26 09:05-09:08, **output cap flashed and tested**: 0fbf84d over J7,
+  on the bench, no amp (user). `make test`: 45 passed in 54 s. Drive 1,
+  matching off, 150 mV in: 0.168 V peak at J3 with the EQ flat, 0.160 V with
+  mid +12 dB, the same with the trim at +12 dB. With matching on, drive, trim,
+  EQ and load are as on 2026-12-25.
+  [`bench/2026-12-26-0906-test-results.csv`](bench/2026-12-26-0906-test-results.csv)
+  **Looked for the tone from the amp:** no input, matching off, W1 idle on
+  J2. At the knobs' positions that morning (drive 0.99, mid 0.85, tight 0.51,
+  tone 0.49) J3 has 2.8 mV rms, 6.7 mV at full drive with the EQ flat. That
+  is noise with no strong tone. In a mean of 24 spectra (not saved) at the
+  flat setting, faint lines stand 4-7 dB above the noise at multiples of
+  about 1 kHz (4001.5, 5002, 6001, 7002, 8003, 9001.5 Hz, bins 2.4 Hz apart),
+  0.1-0.3 mV each. That fits the audio block rate, 48014 / 48 = 1000.3 Hz;
+  USB's 1 kHz frames are not ruled out. Without the cap, 2.8 mV would have
+  been about 140 mV rms (calculated), a little above playing level, so bench
+  noise alone doesn't explain the scream. What was on J2 at the amp is not
+  recorded.
+  [as played](bench/2026-12-26-0907-j3-idle-match-off-as-played.png),
+  [flat](bench/2026-12-26-0907-j3-idle-match-off-flat.png),
+  [manifest](bench/MANIFEST.md). Left on the board: 0fbf84d, matching on,
+  drive 1 and EQ flat over J7. Not checked: the controls by hand, playing.
