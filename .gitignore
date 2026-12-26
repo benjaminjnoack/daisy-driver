@@ -10,3 +10,5 @@ __pycache__/
 # IDE settings
 .idea/
 .vscode/
+# Guitar recordings (notes/record.py) stay on the computer that made them
+bench/*.wav

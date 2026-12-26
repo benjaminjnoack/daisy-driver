@@ -6,7 +6,8 @@ No amp; guitar in J2, J3 on CH1, W1 off and unconnected, SW2 on remote. In bypas
 (fx=off) this is the dry guitar at unity gain. LED2 is the cue: red while
 recording, otherwise the mid frequency's colour (this moves midf, so don't use it for
 takes with the mid control up). Streams with the scope's record mode, since
-its buffer holds only 8192 samples. Writes a 16-bit WAV at 50 kHz, full scale
+its buffer holds only 8192 samples. The WAVs stay out of git (.gitignore);
+commit only their manifest rows. Writes a 16-bit WAV at 50 kHz, full scale
 = 2.5 V, and prints level figures; exits with an error if samples were lost.
 """
 import argparse, ctypes as C, sys, time, wave

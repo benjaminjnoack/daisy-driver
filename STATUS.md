@@ -273,8 +273,8 @@ history. This repository restarted it on flowerbox as a submodule.
   other mains line stood out at 09:07 without the guitar. So the quiet tone
   heard at the amp that morning was probably this hum; its pitch there was
   not measured. Recorded with the new [`notes/record.py`](notes/record.py):
-  [bypass](bench/2026-12-26-0933-j3-guitar-idle-bypass.wav),
-  [matching off, full drive](bench/2026-12-26-0933-j3-guitar-idle-match-off-drive-max.wav),
+  bypass (`bench/2026-12-26-0933-j3-guitar-idle-bypass.wav`),
+  matching off, full drive (`bench/2026-12-26-0933-j3-guitar-idle-match-off-drive-max.wav`),
   [manifest](bench/MANIFEST.md).
 - 2026-12-26 09:37-09:38, **four 10 s takes of the dry guitar** (bypass,
   0fbf84d, bench, no amp), then rendered on the computer through
@@ -290,10 +290,10 @@ history. This repository restarted it on flowerbox as a submodule.
     included. Slowing the matching from 10 Hz to 1 Hz takes 0.2-0.6 dB off;
     oversampling takes off nothing.
   Not yet compared by ear.
-  [chords](bench/2026-12-26-0937-j3-guitar-open-chords.wav),
-  [two strings](bench/2026-12-26-0937-j3-guitar-two-strings-beating.wav),
-  [bends](bench/2026-12-26-0937-j3-guitar-high-bends.wav),
-  [warble](bench/2026-12-26-0938-j3-guitar-warble-licks.wav),
+  chords (`bench/2026-12-26-0937-j3-guitar-open-chords.wav`),
+  two strings (`bench/2026-12-26-0937-j3-guitar-two-strings-beating.wav`),
+  bends (`bench/2026-12-26-0937-j3-guitar-high-bends.wav`),
+  warble (`bench/2026-12-26-0938-j3-guitar-warble-licks.wav`),
   [manifest](bench/MANIFEST.md).
 - 2026-12-26 09:48-09:50, **four takes of one open chord** (user; dry, in
   bypass, 0fbf84d, guitar at volume 10 on the neck single coil, no amp), to
@@ -307,8 +307,11 @@ history. This repository restarted it on flowerbox as a submodule.
   oversampling nor slower matching changes that. So on this chord nothing
   measured so far accounts for a warble. Aliasing removed by oversampling:
   -65 to -67 dB. The band script was not kept. Not yet compared by ear.
-  Takes [1](bench/2026-12-26-0948-j3-guitar-open-chord-take1.wav),
-  [2](bench/2026-12-26-0949-j3-guitar-open-chord-take2.wav),
-  [3](bench/2026-12-26-0949-j3-guitar-open-chord-take3.wav),
-  [4](bench/2026-12-26-0949-j3-guitar-open-chord-take4.wav),
+  Takes 1 (`bench/2026-12-26-0948-j3-guitar-open-chord-take1.wav`),
+  2 (`bench/2026-12-26-0949-j3-guitar-open-chord-take2.wav`),
+  3 (`bench/2026-12-26-0949-j3-guitar-open-chord-take3.wav`),
+  4 (`bench/2026-12-26-0949-j3-guitar-open-chord-take4.wav`),
   [manifest](bench/MANIFEST.md).
+- 2026-12-26: the guitar recordings above (`bench/*.wav`) are kept only on
+  the computer that made them, not in git (user). Their manifest rows are
+  in git.
