@@ -60,6 +60,21 @@ def test_level_matching(pedal, bench, check, bypass_db):
     check("unmatched_db", bench.tone()["gain_db"] - bypass_db, want - 0.2, want + 0.2)
 
 
+@pytest.mark.parametrize("mid,trim", [(0.5, "off"), (1.0, "off"), (1.0, "on")])
+def test_unmatched_output_is_capped(pedal, bench, check, mid, trim):
+    """Full drive with matching off stays near playing level (150 mV peak),
+    with and without input. Uncapped it would reach 2.9 V, which through an
+    amp was as loud as it goes (STATUS.md, 2026-12-26)."""
+    pedal.set("level", 1.0)
+    pedal.set("mid", mid)
+    pedal.set("trim", trim)
+    pedal.set("match", "off")
+    pedal.set("drive", 1.0)
+    r = bench.tone()
+    check("peak_v", max(abs(r["pk_pos"]), abs(r["pk_neg"])), 0.05, 0.3)
+    check("noise_rms_v", bench.noise()["rms"], 0, 0.2)
+
+
 @pytest.mark.parametrize("level", [0.0, 0.5, 1.0])
 def test_trim(pedal, bench, check, bypass_db, level):
     """The level knob spans -12 to +12 dB, and only with the trim on."""

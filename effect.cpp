@@ -46,6 +46,8 @@ enum Knob
 //   match: level matching, a remote-only test switch: "set match off"
 //          bypasses Balance so a frequency response measures the filters
 //          alone. On after reset and whenever SW2 goes back to local.
+//          Off, the output is held near playing level (kUnmatchedClip),
+//          but is still for the bench only: never into an amp.
 //   trim:  SW4, whether VR1 (level trim) is used. Off after reset: the
 //          trim is 0 dB and VR1 does nothing. Each press of SW4 toggles
 //          it; when on, VR1 sets the trim from where it stands, so set
@@ -112,6 +114,19 @@ class PeakingEq
     float z1_, z2_;
 };
 
+// Output limits while level matching is off, as fractions of full scale,
+// which is about 2.94 V peak at J3 (flowerbox/docs/pedal-kit.md "Measured
+// full scale"). Without them the clipper's full scale reaches J3: 26 dB
+// above playing level (150 mV peak), "as though at max volume" through an
+// amp (STATUS.md, 2026-12-26).
+//   kUnmatchedClip: the driven signal's level once it clips, 150 mV.
+//   kUnmatchedMax:  hard limit on whatever is left, 0.6 V: room for the mid
+//                   control's +12 dB on a 150 mV test signal.
+constexpr float kFullScaleVolts = 2.94f;
+constexpr float kUnmatchedClip  = 0.15f / kFullScaleVolts;
+constexpr float kUnmatchedMax   = 0.6f / kFullScaleVolts;
+
+float     unmatched_gain = 1.0f; // replaces level matching while it is off
 float     drive_gain = 1.0f; // linear gain into the soft clipper (VR3)
 float     trim       = 1.0f; // output trim (VR1)
 bool      match      = true; // level matching on
@@ -183,6 +198,14 @@ void SetParams(const Params& p)
     tone.SetFreq(KnobToFreq(k[KNOB_TONE], 800.0f, 12000.0f));
 
     match = p.setting[SET_MATCH] == 1;
+
+    // Matching off: undo the drive gain, so the output is no louder than the
+    // input apart from the EQ and trim, but not below the gain that puts the
+    // clipped signal at kUnmatchedClip after any mid boost and trim. A fixed
+    // gain, so waveforms and responses keep their shape; at drive 0 it is 1.
+    const float mid_boost = fmaxf(powf(10.0f, (k[KNOB_MID] - 0.5f) * 1.2f), 1.0f);
+    const float after     = mid_boost * fmaxf(trim, 1.0f);
+    unmatched_gain        = fmaxf(1.0f / drive_gain, kUnmatchedClip / after);
 }
 
 float Process(float in)
@@ -193,8 +216,9 @@ float Process(float in)
     // Balance runs even with matching off, so switching back doesn't jump.
     float wet = balance.Process(sig, dry);
     if(!match)
-        wet = sig;
-    return mix.Process(dry, wet) * trim; // CrossFade takes references
+        wet = sig * unmatched_gain;
+    const float out = mix.Process(dry, wet) * trim; // CrossFade takes references
+    return match ? out : fclamp(out, -kUnmatchedMax, kUnmatchedMax);
 }
 
 // LED2 shows the mid frequency picked with SW1: blue 750 Hz, green

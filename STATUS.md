@@ -196,3 +196,13 @@ history. This repository restarted it on flowerbox as a submodule.
   about 2.9 V peak at J3 (`flowerbox/docs/pedal-kit.md`), and only level
   matching turns that down. Bench only from now on. The test was meant to
   find the "warble" heard next to a BOSS OD-3 on 2026-12-14; no result.
+- 2026-12-26, **output capped while level matching is off; not flashed or
+  measured yet.** The board was last reported connected to an amp, so
+  nothing was sent to it. Matching off now undoes the drive gain, down to a
+  clipped signal of about 150 mV peak, with a hard limit at 0.6 V. Checked
+  by running `effect.cpp` on the computer (2.94 V = full scale): at drive 1
+  with 150 mV in, 0.15 V peak against 2.94 V before; over 64,152
+  combinations of input, frequency, drive, mid, trim, SW1 and mix, never
+  above 0.6 V. With matching on, the figures are identical to before. The
+  SRAM build compiles (22%). To do on the bench with no amp connected:
+  `make test`, which has a new test for the cap.
