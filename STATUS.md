@@ -430,3 +430,24 @@ history. This repository restarted it on flowerbox as a submodule.
   combinations. **Not flashed or measured yet**; the tests' new drive gains
   come from the simulation. Unlike before, the level knob applies as soon
   as the pedal starts.
+- 2026-12-26 14:43-14:46, **c99536a flashed and measured**, no matching,
+  standard setup, no amp: **45 passed**
+  ([results](bench/2026-12-26-1444-test-results.csv)). The drive gains agree
+  with the simulation within 0.05 dB. rms at 1 kHz, 150 mV peak (bypass
+  108.5 mV), tight 0.514, tone 0.491:
+
+  | Drive, mid | Level 0.2 | 0.3 | Noon | Full up |
+  |---|---|---|---|---|
+  | 0.993, 0.847 | 47.4 | 106.8 | 295.6 | 577.1 |
+  | 1, 1 | 66.0 | 148.6 | 391.2 | 573.8 |
+  | 1, 1, no input | 1.7 | 3.8 | 10.4 | 42.1 |
+
+  Switching over J7 with the level full up and no input gave one peak of
+  608 mV, against 176 mV before drive and level were among the values
+  switched. Probably drive jumping from 1 to 0 in one step, which raises the
+  fixed gain while the filters still hold the louder signal; not looked
+  into. A knob can't jump like that. Not checked: local mode, a guitar and
+  the amp on this build, power on and off.
+  Where the knobs stood when it came back from the amp (level 0.471, drive
+  0.398, tight 0.065, mid 0.621, tone 0.766, midf 1800): 90.8 mV.
+- 2026-12-26: garden/ rewritten for the level knob, with the new figures.

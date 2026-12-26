@@ -1,5 +1,9 @@
 # Drive knob: the taper and what it measures
 
+> Measured while the pedal still had level matching (`match`) and the trim,
+> both removed on 2026-12-26 (c99536a). The drive taper and the filters are
+> unchanged; the statements about output level no longer hold.
+
 The drive knob sets the gain into DaisySP's soft clipper from 0 to +60 dB,
 linear in dB (`SetParams` in [effect.cpp](../effect.cpp)):
 

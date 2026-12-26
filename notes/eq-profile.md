@@ -1,5 +1,9 @@
 # EQ profiles: tight, tone and mid
 
+> Measured while the pedal still had level matching (`match`) and the trim,
+> both removed on 2026-12-26 (c99536a). The drive taper and the filters are
+> unchanged; the statements about output level no longer hold.
+
 Frequency responses of the three EQ controls, measured one at a time on
 2026-12-25 19:36-19:37 (firmware facb221, J7 connected) with
 `scope.py response` (`flowerbox/tools/bench/`, method in
