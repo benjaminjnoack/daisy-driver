@@ -354,3 +354,10 @@ history. This repository restarted it on flowerbox as a submodule.
     kept.
   - **Not yet measured: the output while playing** with the effect on. W1 is
     not on J2, so the bench tests were not run on this build.
+- 2026-12-26 13:15, 441c4d4, no amp: **no louder than bypass while playing.**
+  Guitar on the humbucker, volume 10, at the user's knob settings but with
+  the mid at 1800 Hz (LED2 cue): 184 mV rms with the effect on, 180 in
+  bypass straight after; loudest 50 ms 321 and 331 mV; peak 0.69 and
+  1.28 V. Guitar connected, not played, effect on: 3.0 mV peak
+  (`bench/2026-12-26-1315-j3-guitar-humbucker-on-then-bypass.wav`, local only, [manifest](bench/MANIFEST.md)). Remote mode;
+  local mode and power on/off not measured.
