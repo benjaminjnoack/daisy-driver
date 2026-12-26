@@ -451,3 +451,8 @@ history. This repository restarted it on flowerbox as a submodule.
   Where the knobs stood when it came back from the amp (level 0.471, drive
   0.398, tight 0.065, mid 0.621, tone 0.766, midf 1800): 90.8 mV.
 - 2026-12-26: garden/ rewritten for the level knob, with the new figures.
+- 2026-12-26, user, c99536a in the guitar rig: "works great". Only the bottom
+  half of the level knob gets used, and even less of the OD-3's; lowering
+  its maximum is in the README's "Possible changes". **The warble hunt is
+  done:** it was level matching lagging changes in playing. Never explained:
+  why mid boost made it worse.

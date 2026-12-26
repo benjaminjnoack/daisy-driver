@@ -124,6 +124,14 @@ Measured on this pedal (2026-12-25, firmware facb221):
 
 What was tried on hardware and what happened, dated: [STATUS.md](STATUS.md).
 
+## Possible changes
+
+- **Lower the level knob's maximum** from +12 dB to +6 dB (`level` in
+  `SetParams`, `effect.cpp`: 2 instead of 4 times the knob squared). At the
+  amp only the bottom half of the knob gets used (user, 2026-12-26). The
+  volume now at noon would move to about 2 o'clock, leaving less boost at
+  the top.
+
 ## License
 
 MIT: [LICENSE](LICENSE). [flowerbox](https://github.com/benjaminjnoack/flowerbox/blob/main/LICENSE) is MIT too. The
