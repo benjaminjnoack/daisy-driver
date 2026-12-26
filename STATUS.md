@@ -185,3 +185,14 @@ history. This repository restarted it on flowerbox as a submodule.
   flashed over J7, `make test`: 42 passed in 49 s. Not checked: the
   controls by hand, the LEDs, a cold start, and playing a guitar. Left on
   the board: 0d0246a.
+- 2026-12-26, user, by ear: **`set match off` into an amp is dangerously
+  loud.** Pedal in front of a 35 W solid-state amp (not in the FX loop),
+  master at about 8:00, SW2 on remote with J7 connected. With matching off a
+  constant tone came through at once (pitch not known); with the amp muted
+  for the switch, it "screamed as though at max volume" when unmuted. Not
+  recorded: the firmware's `id`, the knob values, what was on the input, the
+  level at J3. Likely reason, not measured: with up to 60 dB of drive, noise
+  or feedback can reach the clipper's limit, which is digital full scale,
+  about 2.9 V peak at J3 (`flowerbox/docs/pedal-kit.md`), and only level
+  matching turns that down. Bench only from now on. The test was meant to
+  find the "warble" heard next to a BOSS OD-3 on 2026-12-14; no result.

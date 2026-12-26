@@ -58,7 +58,7 @@ setting).
 | `set <knob> <0..1>` | `level`, `mix`, `drive`, `tight`, `mid` or `tone`, on the knob's 0..1 scale |
 | `set fx on\|off` | Effect on / bypass (SW3's job in local mode) |
 | `set midf 750\|1160\|1800` | Mid frequency (SW1's job in local mode) |
-| `set match on\|off` | Level matching on or off; a test switch for measuring the filters alone |
+| `set match on\|off` | Level matching on or off; a test switch for measuring the filters alone. **Bench only: NEVER turn it off with an amp connected, at any volume.** The output can reach full scale, about 26 dB above playing level |
 | `set trim on\|off` | Trim on (VR1 / `level` applies) or off (0 dB) (SW4's job in local mode) |
 | `stream <0..100>` | `state` lines at that rate (Hz); 0 stops |
 | `help` | The command list |
