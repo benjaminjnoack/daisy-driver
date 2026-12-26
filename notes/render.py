@@ -8,7 +8,8 @@ Input: bypass recordings from notes/record.py. Output, in build/warble-audio/:
   2-oversampled  the clipper at 8 times the rate (linear-phase FIRs)
   3-steadier     level matching's followers at 1 Hz instead of 10 Hz
   4-both
-The four versions of a take share one RMS level, so none wins by loudness.
+  5-no-matching  level matching off, a fixed gain: how steady the clipper is alone
+The versions of a take share one RMS level, so none wins by loudness.
 Controls as the user played them on 2026-12-26. Needs g++.
 """
 import subprocess, sys, wave
@@ -129,8 +130,8 @@ for path in map(Path, sys.argv[1:]):
         return np.frombuffer(r.stdout, "<f4").astype(float)
 
     y = {}
-    for name in VERSIONS:
-        y[name] = run(name)
+    for name in [*VERSIONS, "5-no-matching"]:
+        y[name] = run(name) if name in VERSIONS else run("1-now", "off")
         assert len(y[name]) == len(dry) and np.isfinite(y[name]).all() and y[name].std() > 1e-4, name
     take = path.stem.split("guitar-")[-1]
     y = {k: v / v.std() for k, v in y.items()}

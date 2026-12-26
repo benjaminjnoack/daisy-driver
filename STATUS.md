@@ -315,3 +315,22 @@ history. This repository restarted it on flowerbox as a submodule.
 - 2026-12-26: the guitar recordings above (`bench/*.wav`) are kept only on
   the computer that made them, not in git (user). Their manifest rows are
   in git.
+- 2026-12-26, user: not sure a single chord brought the warble out before,
+  and hasn't heard it on single notes. So at 10:08-10:10 **four takes of a
+  progression**, open G, Cadd9, open D (dry, bypass, 0fbf84d, no amp;
+  `bench/2026-12-26-1008-*` and `1009-*`, local only,
+  [manifest](bench/MANIFEST.md)). Strummed throughout, 65-72 mV rms against
+  14-27 mV for the single chord. Rendered through `effect.cpp` on the
+  computer, tight 0.51, tone 0.49, means of the four takes; movement is dB
+  rms at 2-15 Hz, strums included, 1.2-1.5 dB for the dry guitar:
+
+  | Drive, mid flat | Output, matching on | Output, matching off | Matching's gain | Its gain at 1 Hz | Aliasing |
+  |---|---|---|---|---|---|
+  | 0.30 | 1.4 | 1.3 | 0.1 | 0.1 | -118 dB |
+  | 0.50 | 1.3 | 0.9 | 0.5 | 0.2 | -108 dB |
+  | 0.70 | 1.2 | 0.2 | 1.1 | 0.4 | -74 dB |
+  | 0.99 | 1.2 | 0.1 | 1.2 | 0.5 | -40 dB |
+
+  Both suspects grow with drive. Mid boost changes neither by more than 0.1
+  dB (matching) or 1 dB (aliasing), so nothing here explains why it makes
+  the warble worse. The analysis script was not kept. Not yet compared by ear.
