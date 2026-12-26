@@ -2,7 +2,9 @@
 
 # Daisy Driver
 
-A mono guitar overdrive for the Daisy Seed3 in the Seed3 Pedal dev kit.
+A mono guitar overdrive for the Daisy
+[Seed3](https://daisy.audio/products/seed3) in the
+[Seed3 Pedal dev kit](https://daisy.audio/products/seed3-development-kit-pedal).
 The overdrive is DaisySP's `SoftClip` after a gain of 0 to +60 dB set by
 the drive knob, linear in dB. DaisySP's `Balance` matches the overdriven
 signal to the dry guitar's loudness, so the drive knob changes tone rather

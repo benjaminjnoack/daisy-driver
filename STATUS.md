@@ -17,7 +17,8 @@ history. This repository restarted it on flowerbox as a submodule.
   steps, 1 kHz 150 mV into J2, wet only, EQ flat, level matching on, all
   set over J7): 1% THD at drive 0.30, 10% at 0.48, 30% at 0.64,
   saturating at 40%; gain -0.59 to +0.13 dB. J3 sat at +7.5 mV DC,
-  against +40 to +57 mV on the same kit the day before
+  against +40 to +57 mV on the same
+  [kit](https://daisy.audio/products/seed3-development-kit-pedal) the day before
   ([flowerbox/docs/pedal-kit.md](flowerbox/docs/pedal-kit.md#on-the-bench));
   cause not known.
   [`bench/2026-12-14-0755-j3-param-drive-150mv.csv`](bench/2026-12-14-0755-j3-param-drive-150mv.csv)
