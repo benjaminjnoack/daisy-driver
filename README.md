@@ -51,7 +51,7 @@ jumps.
 
 | Command | Effect |
 |---------|--------|
-| `id` | Project name, firmware revision (`git describe`) and build time |
+| `id` | Project name, version, build time and flowerbox's version |
 | `mode` | `mode remote` or `mode local` (SW2) |
 | `get` | One `state` line: mode, values in effect, physical readings |
 | `set <knob> <0..1>` | `level`, `mix`, `drive`, `tight`, `mid` or `tone`, on the knob's 0..1 scale |
@@ -70,6 +70,29 @@ jumps.
 Details and the command convention:
 [flowerbox/docs/remote-control.md](flowerbox/docs/remote-control.md);
 bench method: [flowerbox/docs/bench.md](flowerbox/docs/bench.md).
+
+## Download
+
+The latest version, ready to flash:
+**[daisy-driver releases](https://github.com/benjaminjnoack/daisy-driver/releases/latest)** (the file ending in
+`-seed3-pedal.bin`). No toolchain needed.
+
+1. **Disconnect or switch off the amp:** flashing and restarting can send
+   loud bursts to the output.
+2. The Seed3 needs the Daisy Bootloader v6.4 in its "external" version, which
+   takes programs over the kit's own USB-C port (J7). If yours is missing:
+   [Install it once](https://github.com/benjaminjnoack/flowerbox/blob/main/docs/flashing.md#install-it-once).
+3. Connect J7 to the computer. Press and release RESET, then tap BOOT while
+   the Seed3's USER LED pulses.
+4. With [dfu-util](https://dfu-util.sourceforge.net/):
+
+```sh
+dfu-util -a 0 -s 0x90040000:leave -d ,0483:df11 -D daisy-driver-v1.0.0-seed3-pedal.bin
+```
+
+"File downloaded successfully" is what counts; an error after it is normal.
+`id` over the remote control reports the version. What changed in each one:
+[CHANGELOG.md](CHANGELOG.md).
 
 ## Build and flash
 
@@ -117,6 +140,7 @@ Measured on this pedal (2026-12-25, firmware facb221):
 | `flowerbox/` | flowerbox, pinned: core firmware, docs, bench tools, libDaisy and DaisySP |
 | `tests/` | Bench tests of the effect, run by `make test` |
 | `notes/` | Design measurements and the EQ model scripts |
+| `CHANGELOG.md` | What changed in each version |
 | `STATUS.md` | The dated log of what was tried on hardware |
 | `bench/` | This pedal's captures and `MANIFEST.md` |
 

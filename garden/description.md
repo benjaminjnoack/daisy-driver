@@ -37,7 +37,19 @@ Turn the level down before turning drive or mid up. **Keep the amp off while pow
 - 9 V centre-negative supply on the barrel jack.
 - Leave the Seed3's own USB-C unplugged while playing, because a cable there adds hum.
 
-## Build and flash
+## Flash it
+
+The firmware file here is ready to flash: no toolchain needed. It runs under the Daisy Bootloader v6.4 in its "external" version, which takes programs over the kit's own USB port (J7), not the Seed3's. **Disconnect the amp first.**
+
+To flash it with [dfu-util](https://dfu-util.sourceforge.net/) instead, press and release RESET, tap BOOT while the Seed3's USER LED pulses, then:
+
+```sh
+dfu-util -a 0 -s 0x90040000:leave -d ,0483:df11 -D daisy-driver-v1.0.0-seed3-pedal.bin
+```
+
+An error after "File downloaded successfully" is normal. Every version, with checksums and licences, is on [GitHub](https://github.com/benjaminjnoack/daisy-driver/releases).
+
+## Build it yourself
 
 The source is at [github.com/benjaminjnoack/daisy-driver](https://github.com/benjaminjnoack/daisy-driver).
 
