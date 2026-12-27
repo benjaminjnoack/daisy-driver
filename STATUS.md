@@ -456,3 +456,8 @@ history. This repository restarted it on flowerbox as a submodule.
   its maximum is in the README's "Possible changes". **The warble hunt is
   done:** it was level matching lagging changes in playing. Never explained:
   why mid boost made it worse.
+- 2026-12-27 07:56: **moved to flowerbox v0.1.0**, b6eb97a, flashed over J7.
+  The effect is c99536a's, unchanged. Standard setup, no amp. `make test`:
+  45 passed, load 2.47%
+  ([results](bench/2026-12-27-0756-test-results.csv),
+  [manifest](bench/MANIFEST.md)). Not played on this build.
