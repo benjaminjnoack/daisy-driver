@@ -465,3 +465,18 @@ history. This repository restarted it on flowerbox as a submodule.
   GitHub, flashed over J7: `id` reports `v1.0.0`, 45 passed
   (`make release-check`, results not saved). Standard setup, no amp. Not
   played.
+- 2026-12-27 08:22-08:39: **1.0.0 flashed from the Community Garden, as a new
+  user would.** Flashed by the user, standard setup, no amp.
+  - `dfu-util`, following the garden's pop-up in Firefox: the downloaded
+    `.bin` is identical to the GitHub release's (SHA-256). RESET, BOOT while
+    the LED pulsed, flashed over J7 in place of verb-garden 1.0.0. `id`:
+    `v1.0.0`; `make test-only`: 44 passed, 1 skipped (results not saved). The
+    pop-up's bootloader steps were not done.
+  - The garden's flasher in Chrome, all six steps: it installed the
+    bootloader over the Seed3's own USB-C, then flashed the project over J7,
+    and reported success at each step (user). `id`: `v1.0.0`; 44 passed, 1
+    skipped ([results](bench/2026-12-27-0839-test-results.csv),
+    [manifest](bench/MANIFEST.md)). The same version was already on the
+    board, so `id` doesn't show by itself that it was written again.
+  The skipped test is the start-up test, which needs `make test`. Left on the
+  board: this.
