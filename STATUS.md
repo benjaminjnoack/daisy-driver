@@ -461,3 +461,7 @@ history. This repository restarted it on flowerbox as a submodule.
   45 passed, load 2.47%
   ([results](bench/2026-12-27-0756-test-results.csv),
   [manifest](bench/MANIFEST.md)). Not played on this build.
+- 2026-12-27 07:59: **1.0.0 released** (flowerbox v0.1.0). The `.bin` from
+  GitHub, flashed over J7: `id` reports `v1.0.0`, 45 passed
+  (`make release-check`, results not saved). Standard setup, no amp. Not
+  played.
