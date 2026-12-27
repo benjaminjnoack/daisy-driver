@@ -39,15 +39,22 @@ Turn the level down before turning drive or mid up. **Keep the amp off while pow
 
 ## Flash it
 
-The firmware file here is ready to flash: no toolchain needed. It runs under the Daisy Bootloader v6.4 in its "external" version, which takes programs over the kit's own USB port (J7), not the Seed3's. **Disconnect the amp first.**
+The firmware here is ready to flash, with no toolchain needed. **Disconnect the amp first.**
 
-To flash it with [dfu-util](https://dfu-util.sourceforge.net/) instead, press and release RESET, tap BOOT while the Seed3's USER LED pulses, then:
+**In Chrome or Edge:** use this page's flash button and follow its steps. They have been tried on the pedal kit. There are two USB ports:
+
+1. **The Seed3's own USB-C**, only to install the bootloader: the Daisy Bootloader v6.4 for external USB pins. If your Daisy already has that one, skip this.
+2. **The kit's own USB-C (J7)**, to flash the pedal. Tap RESET, then tap BOOT while the Seed3's USER LED pulses.
+
+**With [dfu-util](https://dfu-util.sourceforge.net/):** with that bootloader installed, connect J7, tap RESET, then tap BOOT while the USER LED pulses, and run:
 
 ```sh
 dfu-util -a 0 -s 0x90040000:leave -d ,0483:df11 -D daisy-driver-v1.0.0-seed3-pedal.bin
 ```
 
-An error after "File downloaded successfully" is normal. Every version, with checksums and licences, is on [GitHub](https://github.com/benjaminjnoack/daisy-driver/releases).
+An error after "File downloaded successfully" is normal.
+
+Unplug the Seed3's own USB-C before playing. Every version, with checksums and licences, is on [GitHub](https://github.com/benjaminjnoack/daisy-driver/releases).
 
 ## Build it yourself
 
@@ -60,7 +67,7 @@ flowerbox/tools/setup.sh   # once: libraries and Python tools
 make
 ```
 
-The default build runs from SRAM under the Daisy Bootloader. If a flowerbox-based pedal is already running on the kit, set SW2 to remote and run `make flash`, which flashes over the kit's own USB port (J7) without any button presses.
+The default build runs from SRAM under the Daisy Bootloader. If a flowerbox-based pedal is already running on the kit, connect J7 and run `make flash`, which flashes over the kit's own USB port (J7) without any button presses.
 
 If the pedal can't be reached that way, press and release RESET, tap BOOT while the Seed3's USER LED pulses, and run `make flash` again. This needs the Daisy Bootloader on the Seed3; `flowerbox/docs/flashing.md` in the repository has the details.
 
@@ -79,7 +86,7 @@ set mid 0.7
 - With the level at noon, a 150 mV, 1 kHz tone stays between 0.4 dB below and 2.1 dB above its bypass level at the five drive settings measured. Quieter playing gets louder with drive.
 - With a 150 mV, 1 kHz tone, distortion runs from 0.07% at minimum drive to 40% at full drive.
 - With no input, the output noise is 0.2 mV RMS in bypass and about 8 mV at full drive with the level at noon.
-- CPU load is about 2.4%, which leaves plenty of room to add to it.
+- CPU load is about 2.5%, which leaves plenty of room to add to it.
 
 The repository includes the bench tests and design notes behind these numbers, and a dated log of what was tried on hardware.
 

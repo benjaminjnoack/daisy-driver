@@ -39,8 +39,8 @@ docs and bench tools; this repository holds only the effect
 
 Connections: guitar into IN LEFT (J2). OUT LEFT (J3) and OUT RIGHT (J5)
 carry the same signal. Power the kit from a 9 V centre-negative supply on
-its barrel jack. Leave the Seed3's own USB-C unplugged except for flashing,
-because a cable there adds hum.
+its barrel jack. Leave the Seed3's own USB-C unplugged except to install the
+bootloader, because a cable there adds hum.
 
 ## Remote control
 
@@ -68,14 +68,18 @@ jumps.
 ```
 
 Details and the command convention:
-[flowerbox/docs/remote-control.md](flowerbox/docs/remote-control.md);
-bench method: [flowerbox/docs/bench.md](flowerbox/docs/bench.md).
+[flowerbox/docs/remote-control.md](https://github.com/benjaminjnoack/flowerbox/blob/main/docs/remote-control.md);
+bench method: [flowerbox/docs/bench.md](https://github.com/benjaminjnoack/flowerbox/blob/main/docs/bench.md).
 
 ## Download
 
 The latest version, ready to flash:
 **[daisy-driver releases](https://github.com/benjaminjnoack/daisy-driver/releases/latest)** (the file ending in
 `-seed3-pedal.bin`). No toolchain needed.
+
+The easiest way to flash it is from its page in the
+[Daisy Community Garden](https://bell.daisy.audio/garden), in Chrome or Edge:
+it installs the bootloader too, if needed. By hand:
 
 1. **Disconnect or switch off the amp:** flashing and restarting can send
    loud bursts to the output.
@@ -112,11 +116,11 @@ To run from internal flash instead, which **replaces the Daisy Bootloader**,
 use `make APP_TYPE=BOOT_NONE` and `make APP_TYPE=BOOT_NONE program-dfu` after
 BOOT + RESET on the Seed3's own USB-C. The sound and the CPU load are the
 same either way. Full steps:
-[flowerbox/docs/flashing.md](flowerbox/docs/flashing.md). To move to a
+[flowerbox/docs/flashing.md](https://github.com/benjaminjnoack/flowerbox/blob/main/docs/flashing.md). To move to a
 newer flowerbox: `flowerbox/tools/update.sh`.
 
 `make test` needs the bench setup and SW2 on remote
-([flowerbox/docs/testing.md](flowerbox/docs/testing.md)). Besides the tests
+([flowerbox/docs/testing.md](https://github.com/benjaminjnoack/flowerbox/blob/main/docs/testing.md)). Besides the tests
 every pedal shares, it checks the drive curve, mix, the level knob and its limit, the
 three EQ controls against `notes/eq_model.py`, the noise and the CPU load.
 
