@@ -480,3 +480,8 @@ history. This repository restarted it on flowerbox as a submodule.
     board, so `id` doesn't show by itself that it was written again.
   The skipped test is the start-up test, which needs `make test`. Left on the
   board: this.
+- 2026-12-30 13:43-14:01: **FSW1 switches the effect, besides SW3**
+  (8fb8f20, flowerbox v0.1.0-10-gb1b6267, flashed over J7). Standard setup, no amp.
+  `make test`: 45 passed, load 2.46%; results not saved. By hand in
+  local mode (user, by 14:01): each press of FSW1 switches LED1. Not
+  checked: a guitar, an amp, how switching sounds.
