@@ -50,7 +50,7 @@ The firmware here is ready to flash, with no toolchain needed. **Disconnect the 
 **With [dfu-util](https://dfu-util.sourceforge.net/):** with that bootloader installed, connect J7, tap RESET, then tap BOOT while the USER LED pulses, and run:
 
 ```sh
-dfu-util -a 0 -s 0x90040000:leave -d ,0483:df11 -D daisy-driver-v1.0.0-seed3-pedal.bin
+dfu-util -a 0 -s 0x90040000:leave -d ,0483:df11 -D daisy-driver-v1.1.0-seed3-pedal.bin
 ```
 
 An error after "File downloaded successfully" is normal.
