@@ -485,3 +485,31 @@ history. This repository restarted it on flowerbox as a submodule.
   `make test`: 45 passed, load 2.46%; results not saved. By hand in
   local mode (user, by 14:01): each press of FSW1 switches LED1. Not
   checked: a guitar, an amp, how switching sounds.
+- 2026-12-30 16:43-16:45: **v1.1.0 (1cab86e) flashed over J7 and compared
+  with the BOSS OD-3**, in place of lotus v1.0.0-11-g9ffc810. Standard setup,
+  J7 connected, no amp. `make test` not run. Mix 1, level 0.5, tight 0, mid 0.5.
+  - [Response at seven tone settings](bench/2026-12-30-1643-j3-response-tone-vs-od3.csv),
+    drive 0: first-order low-pass, -3 dB at 0.79 (tone 0) to 11.9 kHz (tone 1).
+  - The OD-3 has no frequency response on record: only 1 kHz tones, tone knob
+    at about 2 o'clock (od3-profile, 2026-12-14). Its upper response there was
+    estimated from the harmonics. Fitting this pedal's clipper and a
+    first-order low-pass to H3-H7 of its captures gives 1.9 kHz, tone 0.316
+    (rms error 1.9 dB; assumes a similar clipper). Without that assumption, a
+    square wave as the limit, it loses at most 3.7 / 7.1 / 11.2 dB at 3 / 5 / 7 kHz
+    relative to 1 kHz. Nothing is known about it below 1 kHz.
+  - Tried at tone 0.316, 1 kHz, 150 mV peak: drive 0.57 against the OD-3's
+    minimum, H3/H5/H7 -17.6/-32.0/-45.6 against -17.8/-31.9/-44.1 dBc; drive
+    0.92 against its maximum, -14.0/-22.0/-27.6 against -13.2/-21.1/-28.1. The
+    OD-3 falls faster higher up (H9/H11/H13 -35.5/-43.4/-50.5 against
+    -31.8/-35.3/-38.2 at maximum), and has 18-29 dB more H2.
+  - Stepped sine at drive 0.92, tone 0.316:
+    [15 mV](bench/2026-12-30-1644-j3-sweep-od3fit-d092-15mv.csv),
+    [150 mV](bench/2026-12-30-1645-j3-sweep-od3fit-d092-150mv.csv).
+    The other captures are `j3-od3fit-*` in the [manifest](bench/MANIFEST.md).
+  - Same day, 16:49-16:58, the OD-3's response was measured (od3-profile,
+    README, 2026-12-30). At tone 2 it loses 1.9 dB at 3.2 kHz and 5.1 dB at
+    5 kHz relative to 1 kHz, so the 1.9 kHz estimate was too dark. It also cuts
+    bass: -8.3 dB at 80 Hz relative to 1 kHz. This pedal's EQ model fitted to its curve
+    (80 Hz-6.3 kHz, drive minimum, tone 2) gives tight 0.54, tone 0.58, midf
+    1800, mid 0.60, within 0.9 dB. **From the model, not measured here.**
+  Left on the board: this. Not checked: a guitar, an amp.
