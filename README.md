@@ -31,7 +31,8 @@ docs and bench tools; this repository holds only the effect
 | Knob 5 (VR5) | Mid boost/cut: -12 dB to +12 dB, flat at the centre; Q 1.4 (about one octave wide) |
 | Toggle SW1 (3-position) | Mid frequency: 750 Hz (lever towards the USB-C ports) / 1.16 kHz (centre) / 1.8 kHz (away from them) |
 | Knob 6 (VR6) | Tone: low-pass after the overdrive, 800 Hz (dark) to 12 kHz (bright) |
-| Toggle SW3 | Effect on (lever away from the USB-C ports) / bypass |
+| Footswitch FSW1 | Each press switches the effect on or off |
+| Toggle SW3 | Moving it switches the effect on (lever away from the USB-C ports) or to bypass (towards them), whatever FSW1 did before. Its position decides at power-up |
 | Toggle SW2 | Local (lever away from the USB-C ports) / remote (towards them) |
 | LED1 (red) | Lit while the effect is on |
 | LED2 (RGB) | Mid frequency: blue 750 Hz, green 1.16 kHz, red 1.8 kHz |
@@ -55,7 +56,7 @@ jumps.
 | `mode` | `mode remote` or `mode local` (SW2) |
 | `get` | One `state` line: mode, values in effect, physical readings |
 | `set <knob> <0..1>` | `level`, `mix`, `drive`, `tight`, `mid` or `tone`, on the knob's 0..1 scale |
-| `set fx on\|off` | Effect on / bypass (SW3's job in local mode) |
+| `set fx on\|off` | Effect on / bypass (FSW1's and SW3's job in local mode) |
 | `set midf 750\|1160\|1800` | Mid frequency (SW1's job in local mode) |
 | `stream <0..100>` | `state` lines at that rate (Hz); 0 stops |
 | `help` | The command list |

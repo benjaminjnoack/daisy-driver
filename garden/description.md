@@ -25,7 +25,8 @@ The signal path is: tight → overdrive → tone → mid → fixed gain → mix 
 | Knob 6 | Tone: low-pass after the overdrive, 800 Hz (dark) to 12 kHz (bright) |
 | SW1 | Mid frequency: 750 Hz (lever towards the USB-C ports), 1.16 kHz (centre), 1.8 kHz (away from them) |
 | SW2 | Local control (lever away from the USB-C ports) or remote control over USB (towards them) |
-| SW3 | Effect on (lever away from the USB-C ports) or bypass |
+| Footswitch 1 | Each press switches the effect on or off |
+| SW3 | Moving it switches the effect on (lever away from the USB-C ports) or to bypass (towards them). Its position decides at power-up |
 | LED1 | Lit while the effect is on |
 | LED2 | Mid frequency: blue for 750 Hz, green for 1.16 kHz, red for 1.8 kHz |
 
