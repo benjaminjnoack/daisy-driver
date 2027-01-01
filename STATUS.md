@@ -513,3 +513,8 @@ history. This repository restarted it on flowerbox as a submodule.
     (80 Hz-6.3 kHz, drive minimum, tone 2) gives tight 0.54, tone 0.58, midf
     1800, mid 0.60, within 0.9 dB. **From the model, not measured here.**
   Left on the board: this. Not checked: a guitar, an amp.
+- 2026-12-31 19:25, released 19:47: **1.1.0 released**. The `.bin` GitHub Actions
+  built, downloaded (checksums OK) and flashed over J7 (`make release-check`):
+  `id` reports `v1.1.0`, 45 passed, load 2.5%; results not
+  saved. Standard setup, no amp. Not checked: a guitar, an amp, the controls by
+  hand, flashing it from the Community Garden. Left on the board: lotus 2.0.0.
